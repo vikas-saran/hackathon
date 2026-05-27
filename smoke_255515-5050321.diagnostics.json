@@ -1,0 +1,86 @@
+[
+  {
+    "filename": "255515-5050321.pdf",
+    "brand": "CIMZIA",
+    "absent_in_pdf": false,
+    "excluded_hint": false,
+    "access_score": 0,
+    "access_deltas": {
+      "anchor": 50,
+      "age": 0,
+      "steps_brands": 0,
+      "steps_generic": 0,
+      "phototherapy": 0,
+      "tb_test": 0,
+      "initial_auth": 5,
+      "reauth_duration": 0,
+      "specialist": 0,
+      "quantity_limit": 0,
+      "no_steps_bonus": 20
+    },
+    "verification": {
+      "Age": "exact",
+      "Step Therapy Requirements Documented in Policy": "exact",
+      "Number of Steps through Brands": "exact",
+      "Number of Steps through Generic": "exact",
+      "Step through-Phototherapy": "exact",
+      "TB Test required": "exact",
+      "Quantity Limits": "exact",
+      "Specialist Types": "exact",
+      "Initial Authorization Duration(in-months)": "exact",
+      "Reauthorization Duration(in-months)": "exact",
+      "Reauthorization Required": "exact",
+      "Reauthorization Requirements Documented in Policy": "exact"
+    },
+    "citations": {
+      "Age": {
+        "value": "NA",
+        "evidence": "Program Prior Authorization/Medical Necessity Medication *Ustekinumab: **Otulfi® (ustekinumab-aauz), **Pyzchiva® (ustekinumab-ttwe), **Selarsdi™ (ustekinumab-aekn), **Stelara® (ustekinumab), Steqeyma® (ustekinumab-stba), **Ustekinumab-ttwe,"
+      },
+      "Step Therapy Requirements Documented in Policy": {
+        "value": "NA",
+        "evidence": "Program Prior Authorization/Medical Necessity Medication *Ustekinumab: **Otulfi® (ustekinumab-aauz), **Pyzchiva® (ustekinumab-ttwe), **Selarsdi™ (ustekinumab-aekn), **Stelara® (ustekinumab), Steqeyma® (ustekinumab-stba), **Ustekinumab-ttwe,"
+      },
+      "Number of Steps through Brands": {
+        "value": "No",
+        "evidence": "Program Prior Authorization/Medical Necessity Medication *Ustekinumab: **Otulfi® (ustekinumab-aauz), **Pyzchiva® (ustekinumab-ttwe), **Selarsdi™ (ustekinumab-aekn), **Stelara® (ustekinumab), Steqeyma® (ustekinumab-stba), **Ustekinumab-ttwe,"
+      },
+      "Number of Steps through Generic": {
+        "value": "No",
+        "evidence": "Program Prior Authorization/Medical Necessity Medication *Ustekinumab: **Otulfi® (ustekinumab-aauz), **Pyzchiva® (ustekinumab-ttwe), **Selarsdi™ (ustekinumab-aekn), **Stelara® (ustekinumab), Steqeyma® (ustekinumab-stba), **Ustekinumab-ttwe,"
+      },
+      "Step through-Phototherapy": {
+        "value": "No",
+        "evidence": "Program Prior Authorization/Medical Necessity Medication *Ustekinumab: **Otulfi® (ustekinumab-aauz), **Pyzchiva® (ustekinumab-ttwe), **Selarsdi™ (ustekinumab-aekn), **Stelara® (ustekinumab), Steqeyma® (ustekinumab-stba), **Ustekinumab-ttwe,"
+      },
+      "TB Test required": {
+        "value": "No",
+        "evidence": "Program Prior Authorization/Medical Necessity Medication *Ustekinumab: **Otulfi® (ustekinumab-aauz), **Pyzchiva® (ustekinumab-ttwe), **Selarsdi™ (ustekinumab-aekn), **Stelara® (ustekinumab), Steqeyma® (ustekinumab-stba), **Ustekinumab-ttwe,"
+      },
+      "Quantity Limits": {
+        "value": "No",
+        "evidence": "Program Prior Authorization/Medical Necessity Medication *Ustekinumab: **Otulfi® (ustekinumab-aauz), **Pyzchiva® (ustekinumab-ttwe), **Selarsdi™ (ustekinumab-aekn), **Stelara® (ustekinumab), Steqeyma® (ustekinumab-stba), **Ustekinumab-ttwe,"
+      },
+      "Specialist Types": {
+        "value": "NA",
+        "evidence": "Program Prior Authorization/Medical Necessity Medication *Ustekinumab: **Otulfi® (ustekinumab-aauz), **Pyzchiva® (ustekinumab-ttwe), **Selarsdi™ (ustekinumab-aekn), **Stelara® (ustekinumab), Steqeyma® (ustekinumab-stba), **Ustekinumab-ttwe,"
+      },
+      "Initial Authorization Duration(in-months)": {
+        "value": "NA",
+        "evidence": "Program Prior Authorization/Medical Necessity Medication *Ustekinumab: **Otulfi® (ustekinumab-aauz), **Pyzchiva® (ustekinumab-ttwe), **Selarsdi™ (ustekinumab-aekn), **Stelara® (ustekinumab), Steqeyma® (ustekinumab-stba), **Ustekinumab-ttwe,"
+      },
+      "Reauthorization Duration(in-months)": {
+        "value": "NA",
+        "evidence": "Program Prior Authorization/Medical Necessity Medication *Ustekinumab: **Otulfi® (ustekinumab-aauz), **Pyzchiva® (ustekinumab-ttwe), **Selarsdi™ (ustekinumab-aekn), **Stelara® (ustekinumab), Steqeyma® (ustekinumab-stba), **Ustekinumab-ttwe,"
+      },
+      "Reauthorization Required": {
+        "value": "No",
+        "evidence": "Program Prior Authorization/Medical Necessity Medication *Ustekinumab: **Otulfi® (ustekinumab-aauz), **Pyzchiva® (ustekinumab-ttwe), **Selarsdi™ (ustekinumab-aekn), **Stelara® (ustekinumab), Steqeyma® (ustekinumab-stba), **Ustekinumab-ttwe,"
+      },
+      "Reauthorization Requirements Documented in Policy": {
+        "value": "NA",
+        "evidence": "Program Prior Authorization/Medical Necessity Medication *Ustekinumab: **Otulfi® (ustekinumab-aauz), **Pyzchiva® (ustekinumab-ttwe), **Selarsdi™ (ustekinumab-aekn), **Stelara® (ustekinumab), Steqeyma® (ustekinumab-stba), **Ustekinumab-ttwe,"
+      }
+    }
+  }
+]

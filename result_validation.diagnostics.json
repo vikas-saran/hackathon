@@ -1,0 +1,666 @@
+[
+  {
+    "filename": "148593-4960549.pdf",
+    "brand": "STELARA",
+    "absent_in_pdf": false,
+    "excluded_hint": false,
+    "access_score_bucketed": 25,
+    "access_score_raw": 25,
+    "access_deltas": {
+      "anchor": 50,
+      "age": 0,
+      "steps_brands": -20,
+      "steps_generic": 0,
+      "phototherapy": 0,
+      "tb_test": -5,
+      "initial_auth": 5,
+      "reauth_duration": 0,
+      "specialist": -5,
+      "quantity_limit": 0,
+      "no_steps_bonus": 0
+    },
+    "verification": {
+      "Age": "exact",
+      "Step Therapy Requirements Documented in Policy": "exact",
+      "Number of Steps through Brands": "miss",
+      "Number of Steps through Generic": "skipped",
+      "Step through-Phototherapy": "exact",
+      "TB Test required": "exact",
+      "Quantity Limits": "skipped",
+      "Specialist Types": "exact",
+      "Initial Authorization Duration(in-months)": "skipped",
+      "Reauthorization Duration(in-months)": "skipped",
+      "Reauthorization Required": "skipped",
+      "Reauthorization Requirements Documented in Policy": "skipped"
+    },
+    "citations": {
+      "Age": {
+        "value": ">=6",
+        "evidence": "For members 6 years of age or older who have previously received a biologic or targeted synthetic drug (e.g., Sotyktu, Otezla) indicated for the treatment of moderate to severe plaque psoriasis;"
+      },
+      "Step Therapy Requirements Documented in Policy": {
+        "value": "Member has a contraindication, intolerance or ineffective response to all of the following available equivalent alternative targeted immune modulators (one-month trial each): both Ilumya, Stelara and either Avsola, Inflectra, or Renflexis.",
+        "evidence": "For the treatment of chronic severe plaque psoriasis, member has a contraindication, intolerance or ineffective response to all of the following available equivalent alternative targeted immune modulators (one-month trial): both Ilumya, Ste"
+      },
+      "Number of Steps through Brands": {
+        "value": "2",
+        "evidence": "both Ilumya, Stelara and either Avsola, Inflectra, or Renflexis"
+      },
+      "Number of Steps through Generic": {
+        "value": "NA",
+        "evidence": ""
+      },
+      "Step through-Phototherapy": {
+        "value": "No",
+        "evidence": "Member has had an inadequate response or intolerance to either phototherapy (e.g., UVB, PUVA) or pharmacologic treatment with methotrexate, cyclosporine, or acitretin;"
+      },
+      "TB Test required": {
+        "value": "Yes",
+        "evidence": "For all indications: Member has had a documented negative tuberculosis (TB) test (which can include a tuberculosis skin test [TST] or an interferon-release assay [IGRA]Footnote1* within 12 months of initiating therapy for persons who are na"
+      },
+      "Quantity Limits": {
+        "value": "NA",
+        "evidence": ""
+      },
+      "Specialist Types": {
+        "value": "Dermatologist",
+        "evidence": "1. Prescriber Specialties This medication must be prescribed by or in consultation with one of the following: 1. Plaque Psoriasis: dermatologist;"
+      },
+      "Initial Authorization Duration(in-months)": {
+        "value": "NA",
+        "evidence": ""
+      },
+      "Reauthorization Duration(in-months)": {
+        "value": "NA",
+        "evidence": ""
+      },
+      "Reauthorization Required": {
+        "value": "No",
+        "evidence": ""
+      },
+      "Reauthorization Requirements Documented in Policy": {
+        "value": "NA",
+        "evidence": ""
+      }
+    }
+  },
+  {
+    "filename": "163262-4627017.pdf",
+    "brand": "BIMZELX",
+    "absent_in_pdf": false,
+    "excluded_hint": false,
+    "access_score_bucketed": 25,
+    "access_score_raw": 25,
+    "access_deltas": {
+      "anchor": 50,
+      "age": -5,
+      "steps_brands": -20,
+      "steps_generic": 0,
+      "phototherapy": 0,
+      "tb_test": 0,
+      "initial_auth": 5,
+      "reauth_duration": 0,
+      "specialist": 0,
+      "quantity_limit": -5,
+      "no_steps_bonus": 0
+    },
+    "verification": {
+      "Age": "exact",
+      "Step Therapy Requirements Documented in Policy": "miss",
+      "Number of Steps through Brands": "exact",
+      "Number of Steps through Generic": "skipped",
+      "Step through-Phototherapy": "skipped",
+      "TB Test required": "skipped",
+      "Quantity Limits": "miss",
+      "Specialist Types": "skipped",
+      "Initial Authorization Duration(in-months)": "skipped",
+      "Reauthorization Duration(in-months)": "skipped",
+      "Reauthorization Required": "skipped",
+      "Reauthorization Requirements Documented in Policy": "skipped"
+    },
+    "citations": {
+      "Age": {
+        "value": ">=18",
+        "evidence": "The member is 18 years of age or older."
+      },
+      "Step Therapy Requirements Documented in Policy": {
+        "value": "The member meets one (1) of the following criteria (i., ii., or iii.): The member has experienced therapeutic failure or intolerance to at least two (2) preferred biologic products for the treatment of PsO",
+        "evidence": "The member meets one (1) of the following criteria (i., ii., or iii.): The member has experienced therapeutic failure or intolerance to at least two (2) preferred biologic products for the treatment of PsO"
+      },
+      "Number of Steps through Brands": {
+        "value": "2",
+        "evidence": "The member has experienced therapeutic failure or intolerance to at least two (2) preferred biologic products for the treatment of PsO"
+      },
+      "Number of Steps through Generic": {
+        "value": "NA",
+        "evidence": ""
+      },
+      "Step through-Phototherapy": {
+        "value": "NA",
+        "evidence": ""
+      },
+      "TB Test required": {
+        "value": "NA",
+        "evidence": ""
+      },
+      "Quantity Limits": {
+        "value": "Ten (10) autoinjectors/prefilled syringes within the first sixteen (16) weeks of therapy, followed by Two (2) autoinjectors/prefilled syringes every eight (8) weeks",
+        "evidence": "When prior authorization is approved, Bimzelx may be authorized in quantities as follows: Ten (10) autoinjectors/prefilled syringes within the first sixteen (16) weeks of therapy, followed by Two (2) autoinjectors/prefilled syringes every e"
+      },
+      "Specialist Types": {
+        "value": "NA",
+        "evidence": ""
+      },
+      "Initial Authorization Duration(in-months)": {
+        "value": "NA",
+        "evidence": ""
+      },
+      "Reauthorization Duration(in-months)": {
+        "value": "NA",
+        "evidence": ""
+      },
+      "Reauthorization Required": {
+        "value": "No",
+        "evidence": ""
+      },
+      "Reauthorization Requirements Documented in Policy": {
+        "value": "NA",
+        "evidence": ""
+      }
+    }
+  },
+  {
+    "filename": "195158-4643510.pdf",
+    "brand": "SKYRIZI",
+    "absent_in_pdf": false,
+    "excluded_hint": false,
+    "access_score_bucketed": 50,
+    "access_score_raw": 40,
+    "access_deltas": {
+      "anchor": 50,
+      "age": -5,
+      "steps_brands": -10,
+      "steps_generic": 0,
+      "phototherapy": 0,
+      "tb_test": 0,
+      "initial_auth": 5,
+      "reauth_duration": 0,
+      "specialist": 0,
+      "quantity_limit": 0,
+      "no_steps_bonus": 0
+    },
+    "verification": {
+      "Age": "exact",
+      "Step Therapy Requirements Documented in Policy": "miss",
+      "Number of Steps through Brands": "miss",
+      "Number of Steps through Generic": "skipped",
+      "Step through-Phototherapy": "skipped",
+      "TB Test required": "skipped",
+      "Quantity Limits": "skipped",
+      "Specialist Types": "skipped",
+      "Initial Authorization Duration(in-months)": "skipped",
+      "Reauthorization Duration(in-months)": "skipped",
+      "Reauthorization Required": "skipped",
+      "Reauthorization Requirements Documented in Policy": "skipped"
+    },
+    "citations": {
+      "Age": {
+        "value": "FDA approved age",
+        "evidence": "For moderate to severe plaque psoriasis (new starts only):"
+      },
+      "Step Therapy Requirements Documented in Policy": {
+        "value": "patient has experienced an inadequate treatment response, intolerance, or has a contraindication to one of the following products: adalimumab-aacf, Humira (adalimumab), Idacio (adalimumab-aacf), Skyrizi (risankizumab-rzaa), Stelara (ustekinumab), Tremfya (guselkumab)",
+        "evidence": "patient has experienced an inadequate treatment response, intolerance, or has a contraindication to one of the following products: adalimumab-aacf, Humira (adalimumab), Idacio (adalimumab-aacf), Skyrizi (risankizumab-rzaa), Stelara (ustekin"
+      },
+      "Number of Steps through Brands": {
+        "value": "1",
+        "evidence": "patient has experienced an inadequate treatment response, intolerance, or has a contraindication to one of the following products: adalimumab-aacf, Humira (adalimumab), Idacio (adalimumab-aacf), Skyrizi (risankizumab-rzaa), Stelara (ustekin"
+      },
+      "Number of Steps through Generic": {
+        "value": "NA",
+        "evidence": ""
+      },
+      "Step through-Phototherapy": {
+        "value": "NA",
+        "evidence": ""
+      },
+      "TB Test required": {
+        "value": "NA",
+        "evidence": ""
+      },
+      "Quantity Limits": {
+        "value": "NA",
+        "evidence": ""
+      },
+      "Specialist Types": {
+        "value": "NA",
+        "evidence": ""
+      },
+      "Initial Authorization Duration(in-months)": {
+        "value": "Unspecified",
+        "evidence": ""
+      },
+      "Reauthorization Duration(in-months)": {
+        "value": "NA",
+        "evidence": ""
+      },
+      "Reauthorization Required": {
+        "value": "No",
+        "evidence": ""
+      },
+      "Reauthorization Requirements Documented in Policy": {
+        "value": "NA",
+        "evidence": ""
+      }
+    }
+  },
+  {
+    "filename": "330109-4880941.pdf",
+    "brand": "TREMFYA",
+    "absent_in_pdf": false,
+    "excluded_hint": false,
+    "access_score_bucketed": 25,
+    "access_score_raw": 15,
+    "access_deltas": {
+      "anchor": 50,
+      "age": -5,
+      "steps_brands": -20,
+      "steps_generic": 0,
+      "phototherapy": 0,
+      "tb_test": -5,
+      "initial_auth": 0,
+      "reauth_duration": 0,
+      "specialist": 0,
+      "quantity_limit": -5,
+      "no_steps_bonus": 0
+    },
+    "verification": {
+      "Age": "exact",
+      "Step Therapy Requirements Documented in Policy": "exact",
+      "Number of Steps through Brands": "exact",
+      "Number of Steps through Generic": "skipped",
+      "Step through-Phototherapy": "exact",
+      "TB Test required": "exact",
+      "Quantity Limits": "exact",
+      "Specialist Types": "exact",
+      "Initial Authorization Duration(in-months)": "exact",
+      "Reauthorization Duration(in-months)": "exact",
+      "Reauthorization Required": "exact",
+      "Reauthorization Requirements Documented in Policy": "exact"
+    },
+    "citations": {
+      "Age": {
+        "value": "FDA approved age",
+        "evidence": "Treatment of adult patients with moderate to severe plaque psoriasis (PsO) who are candidates for systemic therapy or phototherapy"
+      },
+      "Step Therapy Requirements Documented in Policy": {
+        "value": "The patient is unable to take THREE preferred products, where indicated, for the given diagnosis due to a trial and inadequate treatment response or intolerance, or a contraindication.",
+        "evidence": "The patient is unable to take THREE preferred products, where indicated, for the given diagnosis due to a trial and inadequate treatment response or intolerance, or a contraindication."
+      },
+      "Number of Steps through Brands": {
+        "value": "3",
+        "evidence": "THREE preferred products: • A preferred ustekinumab product • TWO additional preferred products"
+      },
+      "Number of Steps through Generic": {
+        "value": "NA",
+        "evidence": ""
+      },
+      "Step through-Phototherapy": {
+        "value": "No",
+        "evidence": "At least 3% of body surface area (BSA) is affected and the member meets either of the following criteria: o Member has had an inadequate response or intolerance to either phototherapy (e.g., UVB, PUVA) or pharmacologic treatment with methot"
+      },
+      "TB Test required": {
+        "value": "Yes",
+        "evidence": "For all indications: Member has had a documented negative tuberculosis (TB) test (which can include a tuberculosis skin test [TST] or an interferon-release assay [IGRA]) within 12 months of initiating therapy for persons who are naïve to bi"
+      },
+      "Quantity Limits": {
+        "value": "1 syringe/injector per 56 days",
+        "evidence": "Quantity Level Limit: • Tremfya (guselkumab) 100 mg/mL prefilled syringe/One-press injector: o 1 syringe/injector per 56 days"
+      },
+      "Specialist Types": {
+        "value": "Dermatologist; Rheumatologist; Gastroenterologist",
+        "evidence": "Prescriber Specialty: This medication must be prescribed by or in consultation with one of the following: • Plaque psoriasis: dermatologist • Psoriatic arthritis: rheumatologist or dermatologist • Ulcerative colitis and Crohn’s disease: gas"
+      },
+      "Initial Authorization Duration(in-months)": {
+        "value": "12",
+        "evidence": "Authorization of 12 months may be granted for adult members who have previously received a biologic or targeted synthetic drug (e.g., Sotyktu, Otezla) indicated for the treatment of moderate to severe plaque psoriasis."
+      },
+      "Reauthorization Duration(in-months)": {
+        "value": "12",
+        "evidence": "Authorization of 12 months may be granted for all adult members (including new members) who are using the requested medication for moderate to severe plaque psoriasis and who achieve or maintain a positive clinical response"
+      },
+      "Reauthorization Required": {
+        "value": "Yes",
+        "evidence": "Continuation of Therapy Plaque psoriasis (PsO)1-6 Authorization of 12 months may be granted for all adult members (including new members) who are using the requested medication for moderate to severe plaque psoriasis and who achieve or main"
+      },
+      "Reauthorization Requirements Documented in Policy": {
+        "value": "low disease activity or improvement in signs and symptoms of the condition",
+        "evidence": "Authorization of 12 months may be granted for all adult members (including new members) who are using the requested medication for moderate to severe plaque psoriasis and who achieve or maintain a positive clinical response as evidenced by "
+      }
+    }
+  },
+  {
+    "filename": "55182-4590747.pdf",
+    "brand": "SILIQ",
+    "absent_in_pdf": false,
+    "excluded_hint": false,
+    "access_score_bucketed": 0,
+    "access_score_raw": 0,
+    "access_deltas": {
+      "anchor": 50,
+      "age": 0,
+      "steps_brands": 0,
+      "steps_generic": 0,
+      "phototherapy": 0,
+      "tb_test": 0,
+      "initial_auth": 5,
+      "reauth_duration": 0,
+      "specialist": 0,
+      "quantity_limit": 0,
+      "no_steps_bonus": 0
+    },
+    "verification": {
+      "Age": "skipped",
+      "Step Therapy Requirements Documented in Policy": "skipped",
+      "Number of Steps through Brands": "skipped",
+      "Number of Steps through Generic": "skipped",
+      "Step through-Phototherapy": "skipped",
+      "TB Test required": "skipped",
+      "Quantity Limits": "skipped",
+      "Specialist Types": "skipped",
+      "Initial Authorization Duration(in-months)": "skipped",
+      "Reauthorization Duration(in-months)": "skipped",
+      "Reauthorization Required": "skipped",
+      "Reauthorization Requirements Documented in Policy": "skipped"
+    },
+    "citations": {
+      "Age": {
+        "value": "NA",
+        "evidence": ""
+      },
+      "Step Therapy Requirements Documented in Policy": {
+        "value": "NA",
+        "evidence": ""
+      },
+      "Number of Steps through Brands": {
+        "value": "NA",
+        "evidence": ""
+      },
+      "Number of Steps through Generic": {
+        "value": "NA",
+        "evidence": ""
+      },
+      "Step through-Phototherapy": {
+        "value": "NA",
+        "evidence": ""
+      },
+      "TB Test required": {
+        "value": "NA",
+        "evidence": ""
+      },
+      "Quantity Limits": {
+        "value": "NA",
+        "evidence": ""
+      },
+      "Specialist Types": {
+        "value": "NA",
+        "evidence": ""
+      },
+      "Initial Authorization Duration(in-months)": {
+        "value": "Unspecified",
+        "evidence": ""
+      },
+      "Reauthorization Duration(in-months)": {
+        "value": "NA",
+        "evidence": ""
+      },
+      "Reauthorization Required": {
+        "value": "No",
+        "evidence": ""
+      },
+      "Reauthorization Requirements Documented in Policy": {
+        "value": "NA",
+        "evidence": ""
+      }
+    }
+  },
+  {
+    "filename": "66156-4274314.pdf",
+    "brand": "CIMZIA",
+    "absent_in_pdf": false,
+    "excluded_hint": false,
+    "access_score_bucketed": 0,
+    "access_score_raw": 0,
+    "access_deltas": {
+      "anchor": 50,
+      "age": -5,
+      "steps_brands": 0,
+      "steps_generic": 0,
+      "phototherapy": 0,
+      "tb_test": 0,
+      "initial_auth": 5,
+      "reauth_duration": 0,
+      "specialist": 0,
+      "quantity_limit": 0,
+      "no_steps_bonus": 0
+    },
+    "verification": {
+      "Age": "miss",
+      "Step Therapy Requirements Documented in Policy": "skipped",
+      "Number of Steps through Brands": "skipped",
+      "Number of Steps through Generic": "skipped",
+      "Step through-Phototherapy": "skipped",
+      "TB Test required": "skipped",
+      "Quantity Limits": "skipped",
+      "Specialist Types": "skipped",
+      "Initial Authorization Duration(in-months)": "skipped",
+      "Reauthorization Duration(in-months)": "skipped",
+      "Reauthorization Required": "skipped",
+      "Reauthorization Requirements Documented in Policy": "skipped"
+    },
+    "citations": {
+      "Age": {
+        "value": ">=18",
+        "evidence": "Certolizumab (CIMZIA) ≥ 18 yo"
+      },
+      "Step Therapy Requirements Documented in Policy": {
+        "value": "NA",
+        "evidence": ""
+      },
+      "Number of Steps through Brands": {
+        "value": "NA",
+        "evidence": ""
+      },
+      "Number of Steps through Generic": {
+        "value": "NA",
+        "evidence": ""
+      },
+      "Step through-Phototherapy": {
+        "value": "NA",
+        "evidence": ""
+      },
+      "TB Test required": {
+        "value": "NA",
+        "evidence": ""
+      },
+      "Quantity Limits": {
+        "value": "NA",
+        "evidence": ""
+      },
+      "Specialist Types": {
+        "value": "NA",
+        "evidence": ""
+      },
+      "Initial Authorization Duration(in-months)": {
+        "value": "NA",
+        "evidence": ""
+      },
+      "Reauthorization Duration(in-months)": {
+        "value": "NA",
+        "evidence": ""
+      },
+      "Reauthorization Required": {
+        "value": "No",
+        "evidence": ""
+      },
+      "Reauthorization Requirements Documented in Policy": {
+        "value": "NA",
+        "evidence": ""
+      }
+    }
+  },
+  {
+    "filename": "8889-4641730.pdf",
+    "brand": "AMJEVITA",
+    "absent_in_pdf": false,
+    "excluded_hint": false,
+    "access_score_bucketed": 50,
+    "access_score_raw": 40,
+    "access_deltas": {
+      "anchor": 50,
+      "age": -5,
+      "steps_brands": 0,
+      "steps_generic": 0,
+      "phototherapy": 0,
+      "tb_test": 0,
+      "initial_auth": 0,
+      "reauth_duration": 0,
+      "specialist": 0,
+      "quantity_limit": -5,
+      "no_steps_bonus": 0
+    },
+    "verification": {
+      "Age": "miss",
+      "Step Therapy Requirements Documented in Policy": "exact",
+      "Number of Steps through Brands": "skipped",
+      "Number of Steps through Generic": "skipped",
+      "Step through-Phototherapy": "skipped",
+      "TB Test required": "skipped",
+      "Quantity Limits": "miss",
+      "Specialist Types": "skipped",
+      "Initial Authorization Duration(in-months)": "exact",
+      "Reauthorization Duration(in-months)": "exact",
+      "Reauthorization Required": "exact",
+      "Reauthorization Requirements Documented in Policy": "exact"
+    },
+    "citations": {
+      "Age": {
+        "value": "FDA approved age",
+        "evidence": "Amjevita\\u00ae (adalimumab-atto) Subcutaneous injection Reducing signs and symptoms, inducing major clinical response, inhibiting the progression of structural damage, and improving physical function in adult patients with moderately to sev"
+      },
+      "Step Therapy Requirements Documented in Policy": {
+        "value": "The patient has tried and had an inadequate response to THREE of the Step 1 agents for the requested indication after at least a 3-month trial per agent",
+        "evidence": "The patient has tried and had an inadequate response to THREE of the Step 1 agents for the requested indication after at least a 3-month trial per agent"
+      },
+      "Number of Steps through Brands": {
+        "value": "NA",
+        "evidence": ""
+      },
+      "Number of Steps through Generic": {
+        "value": "NA",
+        "evidence": ""
+      },
+      "Step through-Phototherapy": {
+        "value": "NA",
+        "evidence": ""
+      },
+      "TB Test required": {
+        "value": "NA",
+        "evidence": ""
+      },
+      "Quantity Limits": {
+        "value": "The prescribed dosage is within the program quantity limits based on FDA approved labeled dosage.",
+        "evidence": "The prescribed dosage is within the program quantity limits based on FDA approved labeled dosage."
+      },
+      "Specialist Types": {
+        "value": "NA",
+        "evidence": ""
+      },
+      "Initial Authorization Duration(in-months)": {
+        "value": "12",
+        "evidence": "Length of Approval: 12 months"
+      },
+      "Reauthorization Duration(in-months)": {
+        "value": "12",
+        "evidence": "Renewal Approval with PA: up to 12 months"
+      },
+      "Reauthorization Required": {
+        "value": "Yes",
+        "evidence": "Renewal Approval with PA: up to 12 months"
+      },
+      "Reauthorization Requirements Documented in Policy": {
+        "value": "The patient has tried and had an inadequate response to at least a 3 month trial of the maximum FDA labeled dose for the requested indication",
+        "evidence": "The patient has tried and had an inadequate response to at least a 3 month trial of the maximum FDA labeled dose for the requested indication"
+      }
+    }
+  },
+  {
+    "filename": "8898-4735285.pdf",
+    "brand": "COSENTYX",
+    "absent_in_pdf": true,
+    "excluded_hint": false,
+    "access_score_bucketed": 0,
+    "access_score_raw": 0,
+    "access_deltas": {
+      "anchor": 50,
+      "age": 0,
+      "steps_brands": 0,
+      "steps_generic": 0,
+      "phototherapy": 0,
+      "tb_test": 0,
+      "initial_auth": 5,
+      "reauth_duration": 0,
+      "specialist": 0,
+      "quantity_limit": 0,
+      "no_steps_bonus": 0
+    },
+    "verification": {},
+    "citations": {}
+  },
+  {
+    "filename": "9023-4381765.pdf",
+    "brand": "ENBREL",
+    "absent_in_pdf": true,
+    "excluded_hint": false,
+    "access_score_bucketed": 0,
+    "access_score_raw": 0,
+    "access_deltas": {
+      "anchor": 50,
+      "age": 0,
+      "steps_brands": 0,
+      "steps_generic": 0,
+      "phototherapy": 0,
+      "tb_test": 0,
+      "initial_auth": 5,
+      "reauth_duration": 0,
+      "specialist": 0,
+      "quantity_limit": 0,
+      "no_steps_bonus": 0
+    },
+    "verification": {},
+    "citations": {}
+  },
+  {
+    "filename": "9026-4997564.pdf",
+    "brand": "REMICADE",
+    "absent_in_pdf": true,
+    "excluded_hint": false,
+    "access_score_bucketed": 0,
+    "access_score_raw": 0,
+    "access_deltas": {
+      "anchor": 50,
+      "age": -5,
+      "steps_brands": 0,
+      "steps_generic": 0,
+      "phototherapy": 0,
+      "tb_test": 0,
+      "initial_auth": 5,
+      "reauth_duration": 0,
+      "specialist": 0,
+      "quantity_limit": 0,
+      "no_steps_bonus": 0
+    },
+    "verification": {},
+    "citations": {}
+  }
+]

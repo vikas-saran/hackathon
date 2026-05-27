@@ -1,0 +1,1850 @@
+[
+  {
+    "filename": "8898-4735285.pdf",
+    "brand": "AMJEVITA",
+    "absent_in_pdf": false,
+    "excluded_hint": true,
+    "access_score": 75,
+    "access_deltas": {
+      "anchor": 50,
+      "age": 0,
+      "steps_brands": 0,
+      "steps_generic": 0,
+      "phototherapy": 0,
+      "tb_test": 0,
+      "initial_auth": 5,
+      "reauth_duration": 0,
+      "specialist": 0,
+      "quantity_limit": 0,
+      "no_steps_bonus": 20
+    },
+    "verification": {
+      "Age": "miss",
+      "Step Therapy Requirements Documented in Policy": "exact",
+      "Number of Steps through Brands": "miss",
+      "Number of Steps through Generic": "miss",
+      "Step through-Phototherapy": "exact",
+      "TB Test required": "miss",
+      "Quantity Limits": "exact",
+      "Specialist Types": "miss",
+      "Initial Authorization Duration(in-months)": "exact",
+      "Reauthorization Duration(in-months)": "miss",
+      "Reauthorization Required": "exact",
+      "Reauthorization Requirements Documented in Policy": "miss"
+    },
+    "citations": {
+      "Age": {
+        "value": "NA",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Amjevita (adalimumab-atto)"
+      },
+      "Step Therapy Requirements Documented in Policy": {
+        "value": "NA",
+        "evidence": "Policy section updated to state that Amjevita (adalimumab-atto) is considered not medically necessary as other formulary options exist for the treatment of chronic plaque psoriasis."
+      },
+      "Number of Steps through Brands": {
+        "value": "No",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Amjevita (adalimumab-atto)"
+      },
+      "Number of Steps through Generic": {
+        "value": "No",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Amjevita (adalimumab-atto)"
+      },
+      "Step through-Phototherapy": {
+        "value": "No",
+        "evidence": "Policy section updated to state that Amjevita (adalimumab-atto) is considered not medically necessary as other formulary options exist for the treatment of chronic plaque psoriasis."
+      },
+      "TB Test required": {
+        "value": "No",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Amjevita (adalimumab-atto)"
+      },
+      "Quantity Limits": {
+        "value": "No",
+        "evidence": "Policy section updated to state that Amjevita (adalimumab-atto) is considered not medically necessary as other formulary options exist for the treatment of chronic plaque psoriasis."
+      },
+      "Specialist Types": {
+        "value": "NA",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Amjevita (adalimumab-atto)"
+      },
+      "Initial Authorization Duration(in-months)": {
+        "value": "NA",
+        "evidence": "Policy section updated to state that Amjevita (adalimumab-atto) is considered not medically necessary as other formulary options exist for the treatment of chronic plaque psoriasis."
+      },
+      "Reauthorization Duration(in-months)": {
+        "value": "NA",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Amjevita (adalimumab-atto)"
+      },
+      "Reauthorization Required": {
+        "value": "No",
+        "evidence": "Policy section updated to state that Amjevita (adalimumab-atto) is considered not medically necessary as other formulary options exist for the treatment of chronic plaque psoriasis."
+      },
+      "Reauthorization Requirements Documented in Policy": {
+        "value": "NA",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Amjevita (adalimumab-atto)"
+      }
+    }
+  },
+  {
+    "filename": "8898-4735285.pdf",
+    "brand": "AVSOLA",
+    "absent_in_pdf": false,
+    "excluded_hint": true,
+    "access_score": 75,
+    "access_deltas": {
+      "anchor": 50,
+      "age": 0,
+      "steps_brands": 0,
+      "steps_generic": 0,
+      "phototherapy": 0,
+      "tb_test": 0,
+      "initial_auth": 5,
+      "reauth_duration": 0,
+      "specialist": 0,
+      "quantity_limit": 0,
+      "no_steps_bonus": 20
+    },
+    "verification": {
+      "Age": "exact",
+      "Step Therapy Requirements Documented in Policy": "exact",
+      "Number of Steps through Brands": "exact",
+      "Number of Steps through Generic": "exact",
+      "Step through-Phototherapy": "exact",
+      "TB Test required": "exact",
+      "Quantity Limits": "exact",
+      "Specialist Types": "exact",
+      "Initial Authorization Duration(in-months)": "exact",
+      "Reauthorization Duration(in-months)": "exact",
+      "Reauthorization Required": "exact",
+      "Reauthorization Requirements Documented in Policy": "exact"
+    },
+    "citations": {
+      "Age": {
+        "value": "NA",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: Abrilada (adalimumab-afzb) Amjevita (adalimumab-atto) Avsola (infliximab-axxq)"
+      },
+      "Step Therapy Requirements Documented in Policy": {
+        "value": "NA",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: Abrilada (adalimumab-afzb) Amjevita (adalimumab-atto) Avsola (infliximab-axxq)"
+      },
+      "Number of Steps through Brands": {
+        "value": "No",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: Abrilada (adalimumab-afzb) Amjevita (adalimumab-atto) Avsola (infliximab-axxq)"
+      },
+      "Number of Steps through Generic": {
+        "value": "No",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: Abrilada (adalimumab-afzb) Amjevita (adalimumab-atto) Avsola (infliximab-axxq)"
+      },
+      "Step through-Phototherapy": {
+        "value": "No",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: Abrilada (adalimumab-afzb) Amjevita (adalimumab-atto) Avsola (infliximab-axxq)"
+      },
+      "TB Test required": {
+        "value": "No",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: Abrilada (adalimumab-afzb) Amjevita (adalimumab-atto) Avsola (infliximab-axxq)"
+      },
+      "Quantity Limits": {
+        "value": "No",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: Abrilada (adalimumab-afzb) Amjevita (adalimumab-atto) Avsola (infliximab-axxq)"
+      },
+      "Specialist Types": {
+        "value": "NA",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: Abrilada (adalimumab-afzb) Amjevita (adalimumab-atto) Avsola (infliximab-axxq)"
+      },
+      "Initial Authorization Duration(in-months)": {
+        "value": "NA",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: Abrilada (adalimumab-afzb) Amjevita (adalimumab-atto) Avsola (infliximab-axxq)"
+      },
+      "Reauthorization Duration(in-months)": {
+        "value": "NA",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: Abrilada (adalimumab-afzb) Amjevita (adalimumab-atto) Avsola (infliximab-axxq)"
+      },
+      "Reauthorization Required": {
+        "value": "No",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: Abrilada (adalimumab-afzb) Amjevita (adalimumab-atto) Avsola (infliximab-axxq)"
+      },
+      "Reauthorization Requirements Documented in Policy": {
+        "value": "NA",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: Abrilada (adalimumab-afzb) Amjevita (adalimumab-atto) Avsola (infliximab-axxq)"
+      }
+    }
+  },
+  {
+    "filename": "8898-4735285.pdf",
+    "brand": "BIMZELX",
+    "absent_in_pdf": false,
+    "excluded_hint": true,
+    "access_score": 75,
+    "access_deltas": {
+      "anchor": 50,
+      "age": 0,
+      "steps_brands": 0,
+      "steps_generic": 0,
+      "phototherapy": 0,
+      "tb_test": 0,
+      "initial_auth": 5,
+      "reauth_duration": 0,
+      "specialist": 0,
+      "quantity_limit": 0,
+      "no_steps_bonus": 20
+    },
+    "verification": {
+      "Age": "miss",
+      "Step Therapy Requirements Documented in Policy": "miss",
+      "Number of Steps through Brands": "miss",
+      "Number of Steps through Generic": "miss",
+      "Step through-Phototherapy": "miss",
+      "TB Test required": "exact",
+      "Quantity Limits": "miss",
+      "Specialist Types": "miss",
+      "Initial Authorization Duration(in-months)": "miss",
+      "Reauthorization Duration(in-months)": "miss",
+      "Reauthorization Required": "miss",
+      "Reauthorization Requirements Documented in Policy": "miss"
+    },
+    "citations": {
+      "Age": {
+        "value": "NA",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Bimzelx (bimekizumab-bkzx)"
+      },
+      "Step Therapy Requirements Documented in Policy": {
+        "value": "NA",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Bimzelx (bimekizumab-bkzx)"
+      },
+      "Number of Steps through Brands": {
+        "value": "No",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Bimzelx (bimekizumab-bkzx)"
+      },
+      "Number of Steps through Generic": {
+        "value": "No",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Bimzelx (bimekizumab-bkzx)"
+      },
+      "Step through-Phototherapy": {
+        "value": "No",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Bimzelx (bimekizumab-bkzx)"
+      },
+      "TB Test required": {
+        "value": "No",
+        "evidence": "Policy updated to add Bimzelx (bimekizumab-bkzx) as not medically necessary as other formulary options exist for the treatment of chronic plaque psoriasis."
+      },
+      "Quantity Limits": {
+        "value": "No",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Bimzelx (bimekizumab-bkzx)"
+      },
+      "Specialist Types": {
+        "value": "NA",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Bimzelx (bimekizumab-bkzx)"
+      },
+      "Initial Authorization Duration(in-months)": {
+        "value": "NA",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Bimzelx (bimekizumab-bkzx)"
+      },
+      "Reauthorization Duration(in-months)": {
+        "value": "NA",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Bimzelx (bimekizumab-bkzx)"
+      },
+      "Reauthorization Required": {
+        "value": "No",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Bimzelx (bimekizumab-bkzx)"
+      },
+      "Reauthorization Requirements Documented in Policy": {
+        "value": "NA",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Bimzelx (bimekizumab-bkzx)"
+      }
+    }
+  },
+  {
+    "filename": "8898-4735285.pdf",
+    "brand": "CIMZIA",
+    "absent_in_pdf": false,
+    "excluded_hint": false,
+    "access_score": 5,
+    "access_deltas": {
+      "anchor": 50,
+      "age": -5,
+      "steps_brands": -20,
+      "steps_generic": -5,
+      "phototherapy": 0,
+      "tb_test": -5,
+      "initial_auth": 0,
+      "reauth_duration": 0,
+      "specialist": -5,
+      "quantity_limit": -5,
+      "no_steps_bonus": 0
+    },
+    "verification": {
+      "Age": "exact",
+      "Step Therapy Requirements Documented in Policy": "miss",
+      "Number of Steps through Brands": "exact",
+      "Number of Steps through Generic": "exact",
+      "Step through-Phototherapy": "exact",
+      "TB Test required": "exact",
+      "Quantity Limits": "exact",
+      "Specialist Types": "exact",
+      "Initial Authorization Duration(in-months)": "exact",
+      "Reauthorization Duration(in-months)": "exact",
+      "Reauthorization Required": "exact",
+      "Reauthorization Requirements Documented in Policy": "miss"
+    },
+    "citations": {
+      "Age": {
+        "value": ">=18",
+        "evidence": "The individual is 18 years of age or older;"
+      },
+      "Step Therapy Requirements Documented in Policy": {
+        "value": "Cimzia, Ilumya (requires failure of two Step 1 agents); Cimzia – If the request is for self-administered Cimzia, please refer to Table 1. Placement in Table 2 is in reference to the lyophilized powder for healthcare provider administration.; Table 2: Medical Covered Agents (no step therapy requirement); If request is for a non-preferred agent, then ONE of the following: a. The individual's medication history indicates trial and failure of the required number of preferred biologic agents (See Preferred Agent table)",
+        "evidence": "Cimzia, Ilumya (requires failure of two Step 1 agents); Cimzia – If the request is for self-administered Cimzia, please refer to Table 1. Placement in Table 2 is in reference to the lyophilized powder for healthcare provider administration."
+      },
+      "Number of Steps through Brands": {
+        "value": "2",
+        "evidence": "Cimzia, Ilumya (requires failure of two Step 1 agents)"
+      },
+      "Number of Steps through Generic": {
+        "value": "1",
+        "evidence": "The individual has failed (see definition of Failure in Policy Guidelines section) previous treatment with at least ONE of the listed conventional agents;"
+      },
+      "Step through-Phototherapy": {
+        "value": "No",
+        "evidence": "The individual has failed (see definition of Failure in Policy Guidelines section) previous treatment with at least ONE of the listed conventional agents;"
+      },
+      "TB Test required": {
+        "value": "Yes",
+        "evidence": "The individual has been tested for latent TB when required by the prescribing information for the requested agent AND if positive, the individual has begun therapy for active TB;"
+      },
+      "Quantity Limits": {
+        "value": "The prescribed dosage is within the program quantity limits based on FDA approved labeled dosage.",
+        "evidence": "The prescribed dosage is within the program quantity limits based on FDA approved labeled dosage."
+      },
+      "Specialist Types": {
+        "value": "Dermatologist",
+        "evidence": "determined by a board certified dermatologist"
+      },
+      "Initial Authorization Duration(in-months)": {
+        "value": "12",
+        "evidence": "Length of Approval: 12 months with exceptions detailed below"
+      },
+      "Reauthorization Duration(in-months)": {
+        "value": "12",
+        "evidence": "Length of Approval: 12 months"
+      },
+      "Reauthorization Required": {
+        "value": "Yes",
+        "evidence": "Renewal Criteria"
+      },
+      "Reauthorization Requirements Documented in Policy": {
+        "value": "The requested agents may be approved for renewal when ALL of the following criteria are met: 1. The individual has been previously approved for therapy through BCBSMS PA process; 2. The individual has shown clinical improvement (i.e. slowing of disease progression or decrease in symptom severity and/or frequency); 3. The individual does not have any FDA-labeled contraindication(s) to therapy with the requested agent; 4. The individual is not currently being treated with another biologic immunomodulatory agent (i.e., TNF-inhibitor, IL-inhibitor, anti IgE antibody, etc.) or Otezla; AND 5. The prescribed dosage is within the program quantity limits based on FDA-approved labeled dosage.",
+        "evidence": "The requested agents may be approved for renewal when ALL of the following criteria are met: 1. The individual has been previously approved for therapy through BCBSMS PA process; 2. The individual has shown clinical improvement (i.e. slowin"
+      }
+    }
+  },
+  {
+    "filename": "8898-4735285.pdf",
+    "brand": "COSENTYX",
+    "absent_in_pdf": false,
+    "excluded_hint": false,
+    "access_score": 30,
+    "access_deltas": {
+      "anchor": 50,
+      "age": 0,
+      "steps_brands": 0,
+      "steps_generic": -5,
+      "phototherapy": 0,
+      "tb_test": -5,
+      "initial_auth": 0,
+      "reauth_duration": 0,
+      "specialist": -5,
+      "quantity_limit": -5,
+      "no_steps_bonus": 0
+    },
+    "verification": {
+      "Age": "exact",
+      "Step Therapy Requirements Documented in Policy": "miss",
+      "Number of Steps through Brands": "exact",
+      "Number of Steps through Generic": "exact",
+      "Step through-Phototherapy": "exact",
+      "TB Test required": "exact",
+      "Quantity Limits": "exact",
+      "Specialist Types": "exact",
+      "Initial Authorization Duration(in-months)": "exact",
+      "Reauthorization Duration(in-months)": "exact",
+      "Reauthorization Required": "exact",
+      "Reauthorization Requirements Documented in Policy": "miss"
+    },
+    "citations": {
+      "Age": {
+        "value": ">=6",
+        "evidence": "The individual is 6 years of age or older and the request is for Cosentyx, Stelara, or Taltz;"
+      },
+      "Step Therapy Requirements Documented in Policy": {
+        "value": "Table 1: Pharmacy Preferred / Non-Preferred Agents Program Requirement by Disease State Step 1 Preferred Agents Psoriasis (PS) Cosentyx, Enbrel, Hadlima, Otezla, Simlandi, Skyrizi, Stelara, Tremfya Step 2 Non-Preferred Agents Cimzia, Ilumya (requires failure of two Step 1 agents) Step 3 Non-Preferred Agents Siliq, Taltz (requires failure of 3 Step 1 agents)",
+        "evidence": "Table 1: Pharmacy Preferred / Non-Preferred Agents Program Requirement by Disease State Step 1 Preferred Agents Psoriasis (PS) Cosentyx, Enbrel, Hadlima, Otezla, Simlandi, Skyrizi, Stelara, Tremfya Step 2 Non-Preferred Agents Cimzia, Ilumya"
+      },
+      "Number of Steps through Brands": {
+        "value": "No",
+        "evidence": "Cosentyx, Enbrel, Hadlima, Otezla, Simlandi, Skyrizi, Stelara, Tremfya"
+      },
+      "Number of Steps through Generic": {
+        "value": "1",
+        "evidence": "The individual has failed (see definition of Failure in Policy Guidelines section) previous treatment with at least ONE of the listed conventional agents;"
+      },
+      "Step through-Phototherapy": {
+        "value": "No",
+        "evidence": "The individual has failed (see definition of Failure in Policy Guidelines section) previous treatment with at least ONE of the listed conventional agents;"
+      },
+      "TB Test required": {
+        "value": "Yes",
+        "evidence": "The individual has been tested for latent TB when required by the prescribing information for the requested agent AND if positive, the individual has begun therapy for active TB;"
+      },
+      "Quantity Limits": {
+        "value": "The prescribed dosage is within the program quantity limits based on FDA approved labeled dosage.",
+        "evidence": "The prescribed dosage is within the program quantity limits based on FDA approved labeled dosage."
+      },
+      "Specialist Types": {
+        "value": "Dermatologist",
+        "evidence": "determined by a board certified dermatologist"
+      },
+      "Initial Authorization Duration(in-months)": {
+        "value": "12",
+        "evidence": "Length of Approval: 12 months with exceptions detailed below"
+      },
+      "Reauthorization Duration(in-months)": {
+        "value": "12",
+        "evidence": "Length of Approval: 12 months"
+      },
+      "Reauthorization Required": {
+        "value": "Yes",
+        "evidence": "Renewal Criteria The requested agents may be approved for renewal when ALL of the following criteria are met:"
+      },
+      "Reauthorization Requirements Documented in Policy": {
+        "value": "The requested agents may be approved for renewal when ALL of the following criteria are met: 1. The individual has been previously approved for therapy through BCBSMS PA process; 2. The individual has shown clinical improvement (i.e. slowing of disease progression or decrease in symptom severity and/or frequency); 3. The individual does not have any FDA-labeled contraindication(s) to therapy with the requested agent; 4. The individual is not currently being treated with another biologic immunomodulatory agent (i.e., TNF-inhibitor, IL-inhibitor, anti IgE antibody, etc.) or Otezla; AND 5. The prescribed dosage is within the program quantity limits based on FDA-approved labeled dosage.",
+        "evidence": "The requested agents may be approved for renewal when ALL of the following criteria are met: 1. The individual has been previously approved for therapy through BCBSMS PA process; 2. The individual has shown clinical improvement (i.e. slowin"
+      }
+    }
+  },
+  {
+    "filename": "8898-4735285.pdf",
+    "brand": "CYLTEZO",
+    "absent_in_pdf": false,
+    "excluded_hint": false,
+    "access_score": 55,
+    "access_deltas": {
+      "anchor": 50,
+      "age": 0,
+      "steps_brands": 0,
+      "steps_generic": 0,
+      "phototherapy": 0,
+      "tb_test": 0,
+      "initial_auth": 5,
+      "reauth_duration": 0,
+      "specialist": 0,
+      "quantity_limit": 0,
+      "no_steps_bonus": 0
+    },
+    "verification": {
+      "Age": "exact",
+      "Step Therapy Requirements Documented in Policy": "exact",
+      "Number of Steps through Brands": "exact",
+      "Number of Steps through Generic": "exact",
+      "Step through-Phototherapy": "exact",
+      "TB Test required": "exact",
+      "Quantity Limits": "exact",
+      "Specialist Types": "exact",
+      "Initial Authorization Duration(in-months)": "exact",
+      "Reauthorization Duration(in-months)": "exact",
+      "Reauthorization Required": "exact",
+      "Reauthorization Requirements Documented in Policy": "exact"
+    },
+    "citations": {
+      "Age": {
+        "value": "No",
+        "evidence": "Revised policy statement to state that the following medications are not covered on any BCBSMS Formulary: Abrilada (adalimumab-afzb), Amjevita (adalimumab-atto), Avsola (infliximab-axxq), Bimzelx (bimekizumab-bkzx), Cyltezo (adalimumab-adbm"
+      },
+      "Step Therapy Requirements Documented in Policy": {
+        "value": "NA",
+        "evidence": "Revised policy statement to state that the following medications are not covered on any BCBSMS Formulary: Abrilada (adalimumab-afzb), Amjevita (adalimumab-atto), Avsola (infliximab-axxq), Bimzelx (bimekizumab-bkzx), Cyltezo (adalimumab-adbm"
+      },
+      "Number of Steps through Brands": {
+        "value": "No",
+        "evidence": "Revised policy statement to state that the following medications are not covered on any BCBSMS Formulary: Abrilada (adalimumab-afzb), Amjevita (adalimumab-atto), Avsola (infliximab-axxq), Bimzelx (bimekizumab-bkzx), Cyltezo (adalimumab-adbm"
+      },
+      "Number of Steps through Generic": {
+        "value": "No",
+        "evidence": "Revised policy statement to state that the following medications are not covered on any BCBSMS Formulary: Abrilada (adalimumab-afzb), Amjevita (adalimumab-atto), Avsola (infliximab-axxq), Bimzelx (bimekizumab-bkzx), Cyltezo (adalimumab-adbm"
+      },
+      "Step through-Phototherapy": {
+        "value": "No",
+        "evidence": "Revised policy statement to state that the following medications are not covered on any BCBSMS Formulary: Abrilada (adalimumab-afzb), Amjevita (adalimumab-atto), Avsola (infliximab-axxq), Bimzelx (bimekizumab-bkzx), Cyltezo (adalimumab-adbm"
+      },
+      "TB Test required": {
+        "value": "No",
+        "evidence": "Revised policy statement to state that the following medications are not covered on any BCBSMS Formulary: Abrilada (adalimumab-afzb), Amjevita (adalimumab-atto), Avsola (infliximab-axxq), Bimzelx (bimekizumab-bkzx), Cyltezo (adalimumab-adbm"
+      },
+      "Quantity Limits": {
+        "value": "No",
+        "evidence": "Revised policy statement to state that the following medications are not covered on any BCBSMS Formulary: Abrilada (adalimumab-afzb), Amjevita (adalimumab-atto), Avsola (infliximab-axxq), Bimzelx (bimekizumab-bkzx), Cyltezo (adalimumab-adbm"
+      },
+      "Specialist Types": {
+        "value": "NA",
+        "evidence": "Revised policy statement to state that the following medications are not covered on any BCBSMS Formulary: Abrilada (adalimumab-afzb), Amjevita (adalimumab-atto), Avsola (infliximab-axxq), Bimzelx (bimekizumab-bkzx), Cyltezo (adalimumab-adbm"
+      },
+      "Initial Authorization Duration(in-months)": {
+        "value": "NA",
+        "evidence": "Revised policy statement to state that the following medications are not covered on any BCBSMS Formulary: Abrilada (adalimumab-afzb), Amjevita (adalimumab-atto), Avsola (infliximab-axxq), Bimzelx (bimekizumab-bkzx), Cyltezo (adalimumab-adbm"
+      },
+      "Reauthorization Duration(in-months)": {
+        "value": "NA",
+        "evidence": "Revised policy statement to state that the following medications are not covered on any BCBSMS Formulary: Abrilada (adalimumab-afzb), Amjevita (adalimumab-atto), Avsola (infliximab-axxq), Bimzelx (bimekizumab-bkzx), Cyltezo (adalimumab-adbm"
+      },
+      "Reauthorization Required": {
+        "value": "No",
+        "evidence": "Revised policy statement to state that the following medications are not covered on any BCBSMS Formulary: Abrilada (adalimumab-afzb), Amjevita (adalimumab-atto), Avsola (infliximab-axxq), Bimzelx (bimekizumab-bkzx), Cyltezo (adalimumab-adbm"
+      },
+      "Reauthorization Requirements Documented in Policy": {
+        "value": "NA",
+        "evidence": "Revised policy statement to state that the following medications are not covered on any BCBSMS Formulary: Abrilada (adalimumab-afzb), Amjevita (adalimumab-atto), Avsola (infliximab-axxq), Bimzelx (bimekizumab-bkzx), Cyltezo (adalimumab-adbm"
+      }
+    }
+  },
+  {
+    "filename": "8898-4735285.pdf",
+    "brand": "ENBREL",
+    "absent_in_pdf": false,
+    "excluded_hint": false,
+    "access_score": 30,
+    "access_deltas": {
+      "anchor": 50,
+      "age": 0,
+      "steps_brands": 0,
+      "steps_generic": -5,
+      "phototherapy": 0,
+      "tb_test": -5,
+      "initial_auth": 0,
+      "reauth_duration": 0,
+      "specialist": -5,
+      "quantity_limit": -5,
+      "no_steps_bonus": 0
+    },
+    "verification": {
+      "Age": "exact",
+      "Step Therapy Requirements Documented in Policy": "miss",
+      "Number of Steps through Brands": "miss",
+      "Number of Steps through Generic": "exact",
+      "Step through-Phototherapy": "exact",
+      "TB Test required": "exact",
+      "Quantity Limits": "exact",
+      "Specialist Types": "exact",
+      "Initial Authorization Duration(in-months)": "exact",
+      "Reauthorization Duration(in-months)": "exact",
+      "Reauthorization Required": "exact",
+      "Reauthorization Requirements Documented in Policy": "miss"
+    },
+    "citations": {
+      "Age": {
+        "value": ">=4",
+        "evidence": "The individual is 4 years of age or older and the request is for Enbrel"
+      },
+      "Step Therapy Requirements Documented in Policy": {
+        "value": "Table 1: Pharmacy Preferred / Non-Preferred Agents Program Requirement by Disease State Step 1 Preferred Agents Psoriasis (PS) Cosentyx, Enbrel, Hadlima, Otezla, Simlandi, Skyrizi, Stelara, Tremfya; Conventional Agent Prerequisites by Indication Psoriasis (PS) Methotrexate Cyclosporine Psoralen (methoxsalen or acitretin) with UVA radiation UVB & coal tar on ditranol Acitretin Narrow Band UVB (NBUVB); The individual has failed (see definition of Failure in Policy Guidelines section) previous treatment with at least ONE of the listed conventional agents",
+        "evidence": "Table 1: Pharmacy Preferred / Non-Preferred Agents Program Requirement by Disease State Step 1 Preferred Agents Psoriasis (PS) Cosentyx, Enbrel, Hadlima, Otezla, Simlandi, Skyrizi, Stelara, Tremfya\"; \"Conventional Agent Prerequisites by Ind"
+      },
+      "Number of Steps through Brands": {
+        "value": "No",
+        "evidence": "Table 1: Pharmacy Preferred / Non-Preferred Agents Program Requirement by Disease State Step 1 Preferred Agents Psoriasis (PS) Cosentyx, Enbrel, Hadlima, Otezla, Simlandi, Skyrizi, Stelara, Tremfya"
+      },
+      "Number of Steps through Generic": {
+        "value": "1",
+        "evidence": "The individual has failed (see definition of Failure in Policy Guidelines section) previous treatment with at least ONE of the listed conventional agents"
+      },
+      "Step through-Phototherapy": {
+        "value": "No",
+        "evidence": "The individual has failed (see definition of Failure in Policy Guidelines section) previous treatment with at least ONE of the listed conventional agents"
+      },
+      "TB Test required": {
+        "value": "Yes",
+        "evidence": "The individual has been tested for latent TB when required by the prescribing information for the requested agent"
+      },
+      "Quantity Limits": {
+        "value": "The prescribed dosage is within the program quantity limits based on FDA approved labeled dosage.",
+        "evidence": "The prescribed dosage is within the program quantity limits based on FDA approved labeled dosage."
+      },
+      "Specialist Types": {
+        "value": "Dermatologist",
+        "evidence": "The individual has a diagnosis of chronic plaque psoriasis, determined by a board certified dermatologist"
+      },
+      "Initial Authorization Duration(in-months)": {
+        "value": "12",
+        "evidence": "Length of Approval: 12 months with exceptions detailed below"
+      },
+      "Reauthorization Duration(in-months)": {
+        "value": "12",
+        "evidence": "Length of Approval: 12 months"
+      },
+      "Reauthorization Required": {
+        "value": "Yes",
+        "evidence": "Renewal Criteria The requested agents may be approved for renewal when ALL of the following criteria are met:"
+      },
+      "Reauthorization Requirements Documented in Policy": {
+        "value": "The requested agents may be approved for renewal when ALL of the following criteria are met: 1. The individual has been previously approved for therapy through BCBSMS PA process; 2. The individual has shown clinical improvement (i.e. slowing of disease progression or decrease in symptom severity and/or frequency); 3. The individual does not have any FDA-labeled contraindication(s) to therapy with the requested agent; 4. The individual is not currently being treated with another biologic immunomodulatory agent (i.e., TNF-inhibitor, IL-inhibitor, anti IgE antibody, etc.) or Otezla; AND 5. The prescribed dosage is within the program quantity limits based on FDA-approved labeled dosage.",
+        "evidence": "Renewal Criteria The requested agents may be approved for renewal when ALL of the following criteria are met: 1. The individual has been previously approved for therapy through BCBSMS PA process; 2. The individual has shown clinical improve"
+      }
+    }
+  },
+  {
+    "filename": "8898-4735285.pdf",
+    "brand": "HULIO",
+    "absent_in_pdf": false,
+    "excluded_hint": false,
+    "access_score": 75,
+    "access_deltas": {
+      "anchor": 50,
+      "age": 0,
+      "steps_brands": 0,
+      "steps_generic": 0,
+      "phototherapy": 0,
+      "tb_test": 0,
+      "initial_auth": 5,
+      "reauth_duration": 0,
+      "specialist": 0,
+      "quantity_limit": 0,
+      "no_steps_bonus": 20
+    },
+    "verification": {
+      "Age": "miss",
+      "Step Therapy Requirements Documented in Policy": "miss",
+      "Number of Steps through Brands": "miss",
+      "Number of Steps through Generic": "miss",
+      "Step through-Phototherapy": "miss",
+      "TB Test required": "miss",
+      "Quantity Limits": "miss",
+      "Specialist Types": "miss",
+      "Initial Authorization Duration(in-months)": "miss",
+      "Reauthorization Duration(in-months)": "miss",
+      "Reauthorization Required": "miss",
+      "Reauthorization Requirements Documented in Policy": "miss"
+    },
+    "citations": {
+      "Age": {
+        "value": "NA",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: Abrilada (adalimumab-afzb) ... Hulio (adalimumab-fkjp)"
+      },
+      "Step Therapy Requirements Documented in Policy": {
+        "value": "NA",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: Abrilada (adalimumab-afzb) ... Hulio (adalimumab-fkjp)"
+      },
+      "Number of Steps through Brands": {
+        "value": "No",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: Abrilada (adalimumab-afzb) ... Hulio (adalimumab-fkjp)"
+      },
+      "Number of Steps through Generic": {
+        "value": "No",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: Abrilada (adalimumab-afzb) ... Hulio (adalimumab-fkjp)"
+      },
+      "Step through-Phototherapy": {
+        "value": "No",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: Abrilada (adalimumab-afzb) ... Hulio (adalimumab-fkjp)"
+      },
+      "TB Test required": {
+        "value": "No",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: Abrilada (adalimumab-afzb) ... Hulio (adalimumab-fkjp)"
+      },
+      "Quantity Limits": {
+        "value": "No",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: Abrilada (adalimumab-afzb) ... Hulio (adalimumab-fkjp)"
+      },
+      "Specialist Types": {
+        "value": "NA",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: Abrilada (adalimumab-afzb) ... Hulio (adalimumab-fkjp)"
+      },
+      "Initial Authorization Duration(in-months)": {
+        "value": "NA",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: Abrilada (adalimumab-afzb) ... Hulio (adalimumab-fkjp)"
+      },
+      "Reauthorization Duration(in-months)": {
+        "value": "NA",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: Abrilada (adalimumab-afzb) ... Hulio (adalimumab-fkjp)"
+      },
+      "Reauthorization Required": {
+        "value": "No",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: Abrilada (adalimumab-afzb) ... Hulio (adalimumab-fkjp)"
+      },
+      "Reauthorization Requirements Documented in Policy": {
+        "value": "NA",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: Abrilada (adalimumab-afzb) ... Hulio (adalimumab-fkjp)"
+      }
+    }
+  },
+  {
+    "filename": "8898-4735285.pdf",
+    "brand": "HUMIRA",
+    "absent_in_pdf": false,
+    "excluded_hint": true,
+    "access_score": 55,
+    "access_deltas": {
+      "anchor": 50,
+      "age": 0,
+      "steps_brands": 0,
+      "steps_generic": 0,
+      "phototherapy": 0,
+      "tb_test": 0,
+      "initial_auth": 5,
+      "reauth_duration": 0,
+      "specialist": 0,
+      "quantity_limit": 0,
+      "no_steps_bonus": 0
+    },
+    "verification": {
+      "Age": "miss",
+      "Step Therapy Requirements Documented in Policy": "miss",
+      "Number of Steps through Brands": "miss",
+      "Number of Steps through Generic": "miss",
+      "Step through-Phototherapy": "miss",
+      "TB Test required": "miss",
+      "Quantity Limits": "miss",
+      "Specialist Types": "miss",
+      "Initial Authorization Duration(in-months)": "miss",
+      "Reauthorization Duration(in-months)": "miss",
+      "Reauthorization Required": "miss",
+      "Reauthorization Requirements Documented in Policy": "miss"
+    },
+    "citations": {
+      "Age": {
+        "value": "No",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Humira (adalimumab)"
+      },
+      "Step Therapy Requirements Documented in Policy": {
+        "value": "NA",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Humira (adalimumab)"
+      },
+      "Number of Steps through Brands": {
+        "value": "No",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Humira (adalimumab)"
+      },
+      "Number of Steps through Generic": {
+        "value": "No",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Humira (adalimumab)"
+      },
+      "Step through-Phototherapy": {
+        "value": "No",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Humira (adalimumab)"
+      },
+      "TB Test required": {
+        "value": "No",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Humira (adalimumab)"
+      },
+      "Quantity Limits": {
+        "value": "No",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Humira (adalimumab)"
+      },
+      "Specialist Types": {
+        "value": "NA",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Humira (adalimumab)"
+      },
+      "Initial Authorization Duration(in-months)": {
+        "value": "NA",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Humira (adalimumab)"
+      },
+      "Reauthorization Duration(in-months)": {
+        "value": "NA",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Humira (adalimumab)"
+      },
+      "Reauthorization Required": {
+        "value": "No",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Humira (adalimumab)"
+      },
+      "Reauthorization Requirements Documented in Policy": {
+        "value": "NA",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Humira (adalimumab)"
+      }
+    }
+  },
+  {
+    "filename": "8898-4735285.pdf",
+    "brand": "HYRIMOZ",
+    "absent_in_pdf": false,
+    "excluded_hint": false,
+    "access_score": 55,
+    "access_deltas": {
+      "anchor": 50,
+      "age": 0,
+      "steps_brands": 0,
+      "steps_generic": 0,
+      "phototherapy": 0,
+      "tb_test": 0,
+      "initial_auth": 5,
+      "reauth_duration": 0,
+      "specialist": 0,
+      "quantity_limit": 0,
+      "no_steps_bonus": 0
+    },
+    "verification": {
+      "Age": "miss",
+      "Step Therapy Requirements Documented in Policy": "miss",
+      "Number of Steps through Brands": "miss",
+      "Number of Steps through Generic": "miss",
+      "Step through-Phototherapy": "miss",
+      "TB Test required": "miss",
+      "Quantity Limits": "miss",
+      "Specialist Types": "miss",
+      "Initial Authorization Duration(in-months)": "miss",
+      "Reauthorization Duration(in-months)": "miss",
+      "Reauthorization Required": "miss",
+      "Reauthorization Requirements Documented in Policy": "miss"
+    },
+    "citations": {
+      "Age": {
+        "value": "No",
+        "evidence": "Revised policy statement to state that the following medications are not covered on any BCBSMS Formulary: ... Hyrimoz (adalimumab-adaz)"
+      },
+      "Step Therapy Requirements Documented in Policy": {
+        "value": "NA",
+        "evidence": "Revised policy statement to state that the following medications are not covered on any BCBSMS Formulary: ... Hyrimoz (adalimumab-adaz)"
+      },
+      "Number of Steps through Brands": {
+        "value": "No",
+        "evidence": "Revised policy statement to state that the following medications are not covered on any BCBSMS Formulary: ... Hyrimoz (adalimumab-adaz)"
+      },
+      "Number of Steps through Generic": {
+        "value": "No",
+        "evidence": "Revised policy statement to state that the following medications are not covered on any BCBSMS Formulary: ... Hyrimoz (adalimumab-adaz)"
+      },
+      "Step through-Phototherapy": {
+        "value": "No",
+        "evidence": "Revised policy statement to state that the following medications are not covered on any BCBSMS Formulary: ... Hyrimoz (adalimumab-adaz)"
+      },
+      "TB Test required": {
+        "value": "No",
+        "evidence": "Revised policy statement to state that the following medications are not covered on any BCBSMS Formulary: ... Hyrimoz (adalimumab-adaz)"
+      },
+      "Quantity Limits": {
+        "value": "No",
+        "evidence": "Revised policy statement to state that the following medications are not covered on any BCBSMS Formulary: ... Hyrimoz (adalimumab-adaz)"
+      },
+      "Specialist Types": {
+        "value": "NA",
+        "evidence": "Revised policy statement to state that the following medications are not covered on any BCBSMS Formulary: ... Hyrimoz (adalimumab-adaz)"
+      },
+      "Initial Authorization Duration(in-months)": {
+        "value": "NA",
+        "evidence": "Revised policy statement to state that the following medications are not covered on any BCBSMS Formulary: ... Hyrimoz (adalimumab-adaz)"
+      },
+      "Reauthorization Duration(in-months)": {
+        "value": "NA",
+        "evidence": "Revised policy statement to state that the following medications are not covered on any BCBSMS Formulary: ... Hyrimoz (adalimumab-adaz)"
+      },
+      "Reauthorization Required": {
+        "value": "No",
+        "evidence": "Revised policy statement to state that the following medications are not covered on any BCBSMS Formulary: ... Hyrimoz (adalimumab-adaz)"
+      },
+      "Reauthorization Requirements Documented in Policy": {
+        "value": "NA",
+        "evidence": "Revised policy statement to state that the following medications are not covered on any BCBSMS Formulary: ... Hyrimoz (adalimumab-adaz)"
+      }
+    }
+  },
+  {
+    "filename": "8898-4735285.pdf",
+    "brand": "IDACIO",
+    "absent_in_pdf": false,
+    "excluded_hint": false,
+    "access_score": 75,
+    "access_deltas": {
+      "anchor": 50,
+      "age": 0,
+      "steps_brands": 0,
+      "steps_generic": 0,
+      "phototherapy": 0,
+      "tb_test": 0,
+      "initial_auth": 5,
+      "reauth_duration": 0,
+      "specialist": 0,
+      "quantity_limit": 0,
+      "no_steps_bonus": 20
+    },
+    "verification": {
+      "Age": "miss",
+      "Step Therapy Requirements Documented in Policy": "miss",
+      "Number of Steps through Brands": "miss",
+      "Number of Steps through Generic": "miss",
+      "Step through-Phototherapy": "miss",
+      "TB Test required": "miss",
+      "Quantity Limits": "miss",
+      "Specialist Types": "miss",
+      "Initial Authorization Duration(in-months)": "miss",
+      "Reauthorization Duration(in-months)": "miss",
+      "Reauthorization Required": "miss",
+      "Reauthorization Requirements Documented in Policy": "miss"
+    },
+    "citations": {
+      "Age": {
+        "value": "NA",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Idacio (adalimumab-aacf)"
+      },
+      "Step Therapy Requirements Documented in Policy": {
+        "value": "NA",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Idacio (adalimumab-aacf)"
+      },
+      "Number of Steps through Brands": {
+        "value": "No",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Idacio (adalimumab-aacf)"
+      },
+      "Number of Steps through Generic": {
+        "value": "No",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Idacio (adalimumab-aacf)"
+      },
+      "Step through-Phototherapy": {
+        "value": "No",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Idacio (adalimumab-aacf)"
+      },
+      "TB Test required": {
+        "value": "No",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Idacio (adalimumab-aacf)"
+      },
+      "Quantity Limits": {
+        "value": "No",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Idacio (adalimumab-aacf)"
+      },
+      "Specialist Types": {
+        "value": "NA",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Idacio (adalimumab-aacf)"
+      },
+      "Initial Authorization Duration(in-months)": {
+        "value": "NA",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Idacio (adalimumab-aacf)"
+      },
+      "Reauthorization Duration(in-months)": {
+        "value": "NA",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Idacio (adalimumab-aacf)"
+      },
+      "Reauthorization Required": {
+        "value": "No",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Idacio (adalimumab-aacf)"
+      },
+      "Reauthorization Requirements Documented in Policy": {
+        "value": "NA",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Idacio (adalimumab-aacf)"
+      }
+    }
+  },
+  {
+    "filename": "8898-4735285.pdf",
+    "brand": "ILUMYA",
+    "absent_in_pdf": false,
+    "excluded_hint": false,
+    "access_score": 10,
+    "access_deltas": {
+      "anchor": 50,
+      "age": -5,
+      "steps_brands": -20,
+      "steps_generic": -5,
+      "phototherapy": 0,
+      "tb_test": -5,
+      "initial_auth": 0,
+      "reauth_duration": 0,
+      "specialist": -5,
+      "quantity_limit": 0,
+      "no_steps_bonus": 0
+    },
+    "verification": {
+      "Age": "exact",
+      "Step Therapy Requirements Documented in Policy": "miss",
+      "Number of Steps through Brands": "exact",
+      "Number of Steps through Generic": "exact",
+      "Step through-Phototherapy": "exact",
+      "TB Test required": "exact",
+      "Quantity Limits": "exact",
+      "Specialist Types": "exact",
+      "Initial Authorization Duration(in-months)": "exact",
+      "Reauthorization Duration(in-months)": "exact",
+      "Reauthorization Required": "exact",
+      "Reauthorization Requirements Documented in Policy": "miss"
+    },
+    "citations": {
+      "Age": {
+        "value": ">=18",
+        "evidence": "The individual is 18 years of age or older;"
+      },
+      "Step Therapy Requirements Documented in Policy": {
+        "value": "Table 1: Pharmacy Preferred / Non-Preferred Agents ... Psoriasis (PS) ... Step 2 Non-Preferred Agents Cimzia, Ilumya (requires failure of two Step 1 agents) ... Initial Criteria ... 3. ONE of the following: a. The individual has failed (see definition of Failure in Policy Guidelines section) previous treatment with at least ONE of the listed conventional agents; ... 5. If request is for a non-preferred agent, then ONE of the following: a. The individual's medication history indicates trial and failure of the required number of preferred biologic agents (See Preferred Agent table) unless there is an FDA-labeled contraindication or hypersensitivity to all of the required preferred agents;",
+        "evidence": "Table 1: Pharmacy Preferred / Non-Preferred Agents ... Psoriasis (PS) ... Step 2 Non-Preferred Agents Cimzia, Ilumya (requires failure of two Step 1 agents) ... Initial Criteria ... 3. ONE of the following: a. The individual has failed (see"
+      },
+      "Number of Steps through Brands": {
+        "value": "2",
+        "evidence": "Ilumya (requires failure of two Step 1 agents)"
+      },
+      "Number of Steps through Generic": {
+        "value": "1",
+        "evidence": "The individual has failed (see definition of Failure in Policy Guidelines section) previous treatment with at least ONE of the listed conventional agents;"
+      },
+      "Step through-Phototherapy": {
+        "value": "No",
+        "evidence": "The individual has failed (see definition of Failure in Policy Guidelines section) previous treatment with at least ONE of the listed conventional agents;"
+      },
+      "TB Test required": {
+        "value": "Yes",
+        "evidence": "The individual has been tested for latent TB when required by the prescribing information for the requested agent AND if positive, the individual has begun therapy for active TB;"
+      },
+      "Quantity Limits": {
+        "value": "No",
+        "evidence": "The prescribed dosage is within the program quantity limits based on FDA approved labeled dosage."
+      },
+      "Specialist Types": {
+        "value": "Dermatologist",
+        "evidence": "The individual has a diagnosis of chronic plaque psoriasis, determined by a board certified dermatologist"
+      },
+      "Initial Authorization Duration(in-months)": {
+        "value": "12",
+        "evidence": "Length of Approval: 12 months with exceptions detailed below"
+      },
+      "Reauthorization Duration(in-months)": {
+        "value": "12",
+        "evidence": "Length of Approval: 12 months"
+      },
+      "Reauthorization Required": {
+        "value": "Yes",
+        "evidence": "Renewal Criteria"
+      },
+      "Reauthorization Requirements Documented in Policy": {
+        "value": "The requested agents may be approved for renewal when ALL of the following criteria are met: 1. The individual has been previously approved for therapy through BCBSMS PA process; 2. The individual has shown clinical improvement (i.e. slowing of disease progression or decrease in symptom severity and/or frequency); 3. The individual does not have any FDA-labeled contraindication(s) to therapy with the requested agent; 4. The individual is not currently being treated with another biologic immunomodulatory agent (i.e., TNF-inhibitor, IL-inhibitor, anti IgE antibody, etc.) or Otezla; AND 5. The prescribed dosage is within the program quantity limits based on FDA-approved labeled dosage.",
+        "evidence": "The requested agents may be approved for renewal when ALL of the following criteria are met: 1. The individual has been previously approved for therapy through BCBSMS PA process; 2. The individual has shown clinical improvement (i.e. slowin"
+      }
+    }
+  },
+  {
+    "filename": "8898-4735285.pdf",
+    "brand": "INFLECTRA",
+    "absent_in_pdf": false,
+    "excluded_hint": false,
+    "access_score": 75,
+    "access_deltas": {
+      "anchor": 50,
+      "age": 0,
+      "steps_brands": 0,
+      "steps_generic": 0,
+      "phototherapy": 0,
+      "tb_test": 0,
+      "initial_auth": 5,
+      "reauth_duration": 0,
+      "specialist": 0,
+      "quantity_limit": 0,
+      "no_steps_bonus": 20
+    },
+    "verification": {
+      "Age": "miss",
+      "Step Therapy Requirements Documented in Policy": "miss",
+      "Number of Steps through Brands": "miss",
+      "Number of Steps through Generic": "miss",
+      "Step through-Phototherapy": "miss",
+      "TB Test required": "miss",
+      "Quantity Limits": "miss",
+      "Specialist Types": "miss",
+      "Initial Authorization Duration(in-months)": "miss",
+      "Reauthorization Duration(in-months)": "miss",
+      "Reauthorization Required": "miss",
+      "Reauthorization Requirements Documented in Policy": "miss"
+    },
+    "citations": {
+      "Age": {
+        "value": "NA",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Inflectra (infliximab-dyyb)..."
+      },
+      "Step Therapy Requirements Documented in Policy": {
+        "value": "NA",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Inflectra (infliximab-dyyb)..."
+      },
+      "Number of Steps through Brands": {
+        "value": "No",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Inflectra (infliximab-dyyb)..."
+      },
+      "Number of Steps through Generic": {
+        "value": "No",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Inflectra (infliximab-dyyb)..."
+      },
+      "Step through-Phototherapy": {
+        "value": "No",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Inflectra (infliximab-dyyb)..."
+      },
+      "TB Test required": {
+        "value": "No",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Inflectra (infliximab-dyyb)..."
+      },
+      "Quantity Limits": {
+        "value": "No",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Inflectra (infliximab-dyyb)..."
+      },
+      "Specialist Types": {
+        "value": "NA",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Inflectra (infliximab-dyyb)..."
+      },
+      "Initial Authorization Duration(in-months)": {
+        "value": "NA",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Inflectra (infliximab-dyyb)..."
+      },
+      "Reauthorization Duration(in-months)": {
+        "value": "NA",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Inflectra (infliximab-dyyb)..."
+      },
+      "Reauthorization Required": {
+        "value": "No",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Inflectra (infliximab-dyyb)..."
+      },
+      "Reauthorization Requirements Documented in Policy": {
+        "value": "NA",
+        "evidence": "The following medications are not covered on any BCBSMS Formulary: ... Inflectra (infliximab-dyyb)..."
+      }
+    }
+  },
+  {
+    "filename": "8898-4735285.pdf",
+    "brand": "OTEZLA",
+    "absent_in_pdf": false,
+    "excluded_hint": false,
+    "access_score": 30,
+    "access_deltas": {
+      "anchor": 50,
+      "age": -5,
+      "steps_brands": 0,
+      "steps_generic": -5,
+      "phototherapy": 0,
+      "tb_test": -5,
+      "initial_auth": 0,
+      "reauth_duration": 0,
+      "specialist": -5,
+      "quantity_limit": 0,
+      "no_steps_bonus": 0
+    },
+    "verification": {
+      "Age": "exact",
+      "Step Therapy Requirements Documented in Policy": "miss",
+      "Number of Steps through Brands": "miss",
+      "Number of Steps through Generic": "exact",
+      "Step through-Phototherapy": "exact",
+      "TB Test required": "exact",
+      "Quantity Limits": "exact",
+      "Specialist Types": "exact",
+      "Initial Authorization Duration(in-months)": "exact",
+      "Reauthorization Duration(in-months)": "exact",
+      "Reauthorization Required": "exact",
+      "Reauthorization Requirements Documented in Policy": "miss"
+    },
+    "citations": {
+      "Age": {
+        "value": ">=18",
+        "evidence": "The individual is 18 years of age or older;"
+      },
+      "Step Therapy Requirements Documented in Policy": {
+        "value": "Table 1: Pharmacy Preferred / Non-Preferred Agents Program Requirement by Disease State Step 1 Preferred Agents Psoriasis (PS) Cosentyx, Enbrel, Hadlima, Otezla, Simlandi, Skyrizi, Stelara, Tremfya; Conventional Agent Prerequisites by Indication FDA Labeled Indications Conventional Agent Prerequisites Psoriasis (PS) Methotrexate Cyclosporine Psoralen (methoxsalen or acitretin) with UVA radiation UVB & coal tar on ditranol Acitretin Narrow Band UVB (NBUVB); The individual has failed (see definition of Failure in Policy Guidelines section) previous treatment with at least ONE of the listed conventional agents;",
+        "evidence": "Table 1: Pharmacy Preferred / Non-Preferred Agents Program Requirement by Disease State Step 1 Preferred Agents Psoriasis (PS) Cosentyx, Enbrel, Hadlima, Otezla, Simlandi, Skyrizi, Stelara, Tremfya; Conventional Agent Prerequisites by Indic"
+      },
+      "Number of Steps through Brands": {
+        "value": "No",
+        "evidence": "Table 1: Pharmacy Preferred / Non-Preferred Agents Program Requirement by Disease State Step 1 Preferred Agents Psoriasis (PS) Cosentyx, Enbrel, Hadlima, Otezla, Simlandi, Skyrizi, Stelara, Tremfya"
+      },
+      "Number of Steps through Generic": {
+        "value": "1",
+        "evidence": "The individual has failed (see definition of Failure in Policy Guidelines section) previous treatment with at least ONE of the listed conventional agents;"
+      },
+      "Step through-Phototherapy": {
+        "value": "No",
+        "evidence": "The individual has failed (see definition of Failure in Policy Guidelines section) previous treatment with at least ONE of the listed conventional agents;"
+      },
+      "TB Test required": {
+        "value": "Yes",
+        "evidence": "The individual has been tested for latent TB when required by the prescribing information for the requested agent AND if positive, the individual has begun therapy for active TB; AND"
+      },
+      "Quantity Limits": {
+        "value": "unspecified",
+        "evidence": "The prescribed dosage is within the program quantity limits based on FDA approved labeled dosage."
+      },
+      "Specialist Types": {
+        "value": "Dermatologist",
+        "evidence": "The individual has a diagnosis of chronic plaque psoriasis, determined by a board certified dermatologist,"
+      },
+      "Initial Authorization Duration(in-months)": {
+        "value": "12",
+        "evidence": "Length of Approval: 12 months"
+      },
+      "Reauthorization Duration(in-months)": {
+        "value": "12",
+        "evidence": "Length of Approval: 12 months"
+      },
+      "Reauthorization Required": {
+        "value": "Yes",
+        "evidence": "The requested agents may be approved for renewal when ALL of the following criteria are met:"
+      },
+      "Reauthorization Requirements Documented in Policy": {
+        "value": "The requested agents may be approved for renewal when ALL of the following criteria are met: 1. The individual has been previously approved for therapy through BCBSMS PA process; 2. The individual has shown clinical improvement (i.e. slowing of disease progression or decrease in symptom severity and/or frequency); 3. The individual does not have any FDA-labeled contraindication(s) to therapy with the requested agent; 4. The individual is not currently being treated with another biologic immunomodulatory agent (i.e., TNF-inhibitor, IL-inhibitor, anti IgE antibody, etc.) or Otezla; AND 5. The prescribed dosage is within the program quantity limits based on FDA-approved labeled dosage.",
+        "evidence": "The requested agents may be approved for renewal when ALL of the following criteria are met: 1. The individual has been previously approved for therapy through BCBSMS PA process; 2. The individual has shown clinical improvement (i.e. slowin"
+      }
+    }
+  },
+  {
+    "filename": "8898-4735285.pdf",
+    "brand": "REMICADE",
+    "absent_in_pdf": false,
+    "excluded_hint": false,
+    "access_score": 35,
+    "access_deltas": {
+      "anchor": 50,
+      "age": -5,
+      "steps_brands": 0,
+      "steps_generic": 0,
+      "phototherapy": 0,
+      "tb_test": -5,
+      "initial_auth": 0,
+      "reauth_duration": 0,
+      "specialist": -5,
+      "quantity_limit": 0,
+      "no_steps_bonus": 0
+    },
+    "verification": {
+      "Age": "exact",
+      "Step Therapy Requirements Documented in Policy": "exact",
+      "Number of Steps through Brands": "exact",
+      "Number of Steps through Generic": "exact",
+      "Step through-Phototherapy": "exact",
+      "TB Test required": "exact",
+      "Quantity Limits": "skipped",
+      "Specialist Types": "exact",
+      "Initial Authorization Duration(in-months)": "exact",
+      "Reauthorization Duration(in-months)": "exact",
+      "Reauthorization Required": "exact",
+      "Reauthorization Requirements Documented in Policy": "miss"
+    },
+    "citations": {
+      "Age": {
+        "value": ">=18",
+        "evidence": "The individual is 18 years of age or older;"
+      },
+      "Step Therapy Requirements Documented in Policy": {
+        "value": "Table 2: Medical Covered Agents (no step therapy requirement)",
+        "evidence": "Table 2: Medical Covered Agents (no step therapy requirement)"
+      },
+      "Number of Steps through Brands": {
+        "value": "No",
+        "evidence": "Table 2: Medical Covered Agents (no step therapy requirement)"
+      },
+      "Number of Steps through Generic": {
+        "value": "No",
+        "evidence": "Table 2: Medical Covered Agents (no step therapy requirement)"
+      },
+      "Step through-Phototherapy": {
+        "value": "No",
+        "evidence": "Table 2: Medical Covered Agents (no step therapy requirement)"
+      },
+      "TB Test required": {
+        "value": "Yes",
+        "evidence": "The individual has been tested for latent TB when required by the prescribing information for the requested agent AND if positive, the individual has begun therapy for active TB;"
+      },
+      "Quantity Limits": {
+        "value": "No",
+        "evidence": ""
+      },
+      "Specialist Types": {
+        "value": "Dermatologist",
+        "evidence": "determined by a board certified dermatologist"
+      },
+      "Initial Authorization Duration(in-months)": {
+        "value": "12",
+        "evidence": "Length of Approval: 12 months"
+      },
+      "Reauthorization Duration(in-months)": {
+        "value": "12",
+        "evidence": "Length of Approval: 12 months"
+      },
+      "Reauthorization Required": {
+        "value": "Yes",
+        "evidence": "Renewal Criteria"
+      },
+      "Reauthorization Requirements Documented in Policy": {
+        "value": "The requested agents may be approved for renewal when ALL of the following criteria are met: 1. The individual has been previously approved for therapy through BCBSMS PA process; 2. The individual has shown clinical improvement (i.e. slowing of disease progression or decrease in symptom severity and/or frequency); 3. The individual does not have any FDA-labeled contraindication(s) to therapy with the requested agent; 4. The individual is not currently being treated with another biologic immunomodulatory agent (i.e., TNF-inhibitor, IL-inhibitor, anti IgE antibody, etc.) or Otezla; AND 5. The prescribed dosage is within the program quantity limits based on FDA-approved labeled dosage.",
+        "evidence": "The requested agents may be approved for renewal when ALL of the following criteria are met: 1. The individual has been previously approved for therapy through BCBSMS PA process; 2. The individual has shown clinical improvement (i.e. slowin"
+      }
+    }
+  },
+  {
+    "filename": "8898-4735285.pdf",
+    "brand": "RENFLEXIS",
+    "absent_in_pdf": false,
+    "excluded_hint": true,
+    "access_score": 75,
+    "access_deltas": {
+      "anchor": 50,
+      "age": 0,
+      "steps_brands": 0,
+      "steps_generic": 0,
+      "phototherapy": 0,
+      "tb_test": 0,
+      "initial_auth": 5,
+      "reauth_duration": 0,
+      "specialist": 0,
+      "quantity_limit": 0,
+      "no_steps_bonus": 20
+    },
+    "verification": {
+      "Age": "exact",
+      "Step Therapy Requirements Documented in Policy": "exact",
+      "Number of Steps through Brands": "exact",
+      "Number of Steps through Generic": "exact",
+      "Step through-Phototherapy": "exact",
+      "TB Test required": "exact",
+      "Quantity Limits": "exact",
+      "Specialist Types": "exact",
+      "Initial Authorization Duration(in-months)": "exact",
+      "Reauthorization Duration(in-months)": "exact",
+      "Reauthorization Required": "exact",
+      "Reauthorization Requirements Documented in Policy": "exact"
+    },
+    "citations": {
+      "Age": {
+        "value": "NA",
+        "evidence": "Renflexis (infliximab-abda) is considered not medically necessary as other formulary options exist for the treatment of chronic plaque psoriasis."
+      },
+      "Step Therapy Requirements Documented in Policy": {
+        "value": "NA",
+        "evidence": "Renflexis (infliximab-abda) is considered not medically necessary as other formulary options exist for the treatment of chronic plaque psoriasis."
+      },
+      "Number of Steps through Brands": {
+        "value": "No",
+        "evidence": "Renflexis (infliximab-abda) is considered not medically necessary as other formulary options exist for the treatment of chronic plaque psoriasis."
+      },
+      "Number of Steps through Generic": {
+        "value": "No",
+        "evidence": "Renflexis (infliximab-abda) is considered not medically necessary as other formulary options exist for the treatment of chronic plaque psoriasis."
+      },
+      "Step through-Phototherapy": {
+        "value": "No",
+        "evidence": "Renflexis (infliximab-abda) is considered not medically necessary as other formulary options exist for the treatment of chronic plaque psoriasis."
+      },
+      "TB Test required": {
+        "value": "No",
+        "evidence": "Renflexis (infliximab-abda) is considered not medically necessary as other formulary options exist for the treatment of chronic plaque psoriasis."
+      },
+      "Quantity Limits": {
+        "value": "No",
+        "evidence": "Renflexis (infliximab-abda) is considered not medically necessary as other formulary options exist for the treatment of chronic plaque psoriasis."
+      },
+      "Specialist Types": {
+        "value": "NA",
+        "evidence": "Renflexis (infliximab-abda) is considered not medically necessary as other formulary options exist for the treatment of chronic plaque psoriasis."
+      },
+      "Initial Authorization Duration(in-months)": {
+        "value": "NA",
+        "evidence": "Renflexis (infliximab-abda) is considered not medically necessary as other formulary options exist for the treatment of chronic plaque psoriasis."
+      },
+      "Reauthorization Duration(in-months)": {
+        "value": "NA",
+        "evidence": "Renflexis (infliximab-abda) is considered not medically necessary as other formulary options exist for the treatment of chronic plaque psoriasis."
+      },
+      "Reauthorization Required": {
+        "value": "No",
+        "evidence": "Renflexis (infliximab-abda) is considered not medically necessary as other formulary options exist for the treatment of chronic plaque psoriasis."
+      },
+      "Reauthorization Requirements Documented in Policy": {
+        "value": "NA",
+        "evidence": "Renflexis (infliximab-abda) is considered not medically necessary as other formulary options exist for the treatment of chronic plaque psoriasis."
+      }
+    }
+  },
+  {
+    "filename": "8898-4735285.pdf",
+    "brand": "SILIQ",
+    "absent_in_pdf": false,
+    "excluded_hint": false,
+    "access_score": 5,
+    "access_deltas": {
+      "anchor": 50,
+      "age": -5,
+      "steps_brands": -20,
+      "steps_generic": -5,
+      "phototherapy": 0,
+      "tb_test": -5,
+      "initial_auth": -5,
+      "reauth_duration": 0,
+      "specialist": -5,
+      "quantity_limit": 0,
+      "no_steps_bonus": 0
+    },
+    "verification": {
+      "Age": "exact",
+      "Step Therapy Requirements Documented in Policy": "miss",
+      "Number of Steps through Brands": "exact",
+      "Number of Steps through Generic": "exact",
+      "Step through-Phototherapy": "exact",
+      "TB Test required": "exact",
+      "Quantity Limits": "exact",
+      "Specialist Types": "exact",
+      "Initial Authorization Duration(in-months)": "exact",
+      "Reauthorization Duration(in-months)": "exact",
+      "Reauthorization Required": "exact",
+      "Reauthorization Requirements Documented in Policy": "miss"
+    },
+    "citations": {
+      "Age": {
+        "value": ">=18",
+        "evidence": "The individual is 18 years of age or older;"
+      },
+      "Step Therapy Requirements Documented in Policy": {
+        "value": "Siliq, Taltz (requires failure of 3 Step 1 agents); The individual has failed (see definition of Failure in Policy Guidelines section) previous treatment with at least ONE of the listed conventional agents; If request is for a non-preferred agent, then ONE of the following: The individual's medication history indicates trial and failure of the required number of preferred biologic agents (See Preferred Agent table) unless there is an FDA-labeled contraindication or hypersensitivity to all of the required preferred agents;",
+        "evidence": "Siliq, Taltz (requires failure of 3 Step 1 agents); The individual has failed (see definition of Failure in Policy Guidelines section) previous treatment with at least ONE of the listed conventional agents; If request is for a non-preferred"
+      },
+      "Number of Steps through Brands": {
+        "value": "3",
+        "evidence": "Siliq, Taltz (requires failure of 3 Step 1 agents)"
+      },
+      "Number of Steps through Generic": {
+        "value": "1",
+        "evidence": "The individual has failed (see definition of Failure in Policy Guidelines section) previous treatment with at least ONE of the listed conventional agents;"
+      },
+      "Step through-Phototherapy": {
+        "value": "No",
+        "evidence": "The individual has failed (see definition of Failure in Policy Guidelines section) previous treatment with at least ONE of the listed conventional agents;"
+      },
+      "TB Test required": {
+        "value": "Yes",
+        "evidence": "The individual has been tested for latent TB when required by the prescribing information for the requested agent AND if positive, the individual has begun therapy for active TB;"
+      },
+      "Quantity Limits": {
+        "value": "No",
+        "evidence": "The prescribed dosage is within the program quantity limits based on FDA approved labeled dosage."
+      },
+      "Specialist Types": {
+        "value": "Dermatologist",
+        "evidence": "The individual has a diagnosis of chronic plaque psoriasis, determined by a board certified dermatologist"
+      },
+      "Initial Authorization Duration(in-months)": {
+        "value": "4",
+        "evidence": "Siliq- initial approval 16 weeks"
+      },
+      "Reauthorization Duration(in-months)": {
+        "value": "12",
+        "evidence": "Siliq- initial approval 16 weeks and requires documentation of adequate response for continued treatment for 12 months"
+      },
+      "Reauthorization Required": {
+        "value": "Yes",
+        "evidence": "Siliq- initial approval 16 weeks and requires documentation of adequate response for continued treatment for 12 months"
+      },
+      "Reauthorization Requirements Documented in Policy": {
+        "value": "documentation of adequate response for continued treatment; The individual has shown clinical improvement (i.e. slowing of disease progression or decrease in symptom severity and/or frequency);",
+        "evidence": "Siliq- initial approval 16 weeks and requires documentation of adequate response for continued treatment for 12 months; The individual has shown clinical improvement (i.e. slowing of disease progression or decrease in symptom severity and/o"
+      }
+    }
+  },
+  {
+    "filename": "8898-4735285.pdf",
+    "brand": "SKYRIZI",
+    "absent_in_pdf": false,
+    "excluded_hint": false,
+    "access_score": 30,
+    "access_deltas": {
+      "anchor": 50,
+      "age": -5,
+      "steps_brands": 0,
+      "steps_generic": -5,
+      "phototherapy": 0,
+      "tb_test": -5,
+      "initial_auth": 0,
+      "reauth_duration": 0,
+      "specialist": -5,
+      "quantity_limit": 0,
+      "no_steps_bonus": 0
+    },
+    "verification": {
+      "Age": "exact",
+      "Step Therapy Requirements Documented in Policy": "miss",
+      "Number of Steps through Brands": "miss",
+      "Number of Steps through Generic": "miss",
+      "Step through-Phototherapy": "miss",
+      "TB Test required": "exact",
+      "Quantity Limits": "exact",
+      "Specialist Types": "exact",
+      "Initial Authorization Duration(in-months)": "exact",
+      "Reauthorization Duration(in-months)": "exact",
+      "Reauthorization Required": "exact",
+      "Reauthorization Requirements Documented in Policy": "miss"
+    },
+    "citations": {
+      "Age": {
+        "value": ">=18",
+        "evidence": "The individual is 18 years of age or older;"
+      },
+      "Step Therapy Requirements Documented in Policy": {
+        "value": "Table 1: Pharmacy Preferred / Non-Preferred Agents ... Step 1 Preferred Agents ... Skyrizi ... Conventional Agent Prerequisites by Indication ... The individual has failed (>3 months use) previous treatment with at least ONE of the listed conventional agents;",
+        "evidence": "Table 1: Pharmacy Preferred / Non-Preferred Agents ... Step 1 Preferred Agents ... Skyrizi ... The individual has failed (>3 months use) previous treatment with at least ONE of the listed conventional agents;"
+      },
+      "Number of Steps through Brands": {
+        "value": "No",
+        "evidence": "Table 1: Pharmacy Preferred / Non-Preferred Agents ... Step 1 Preferred Agents ... Skyrizi"
+      },
+      "Number of Steps through Generic": {
+        "value": "1",
+        "evidence": "The individual has failed (>3 months use) previous treatment with at least ONE of the listed conventional agents;"
+      },
+      "Step through-Phototherapy": {
+        "value": "No",
+        "evidence": "Psoralen (methoxsalen or acitretin) with UVA radiation UVB & coal tar on ditranol Narrow Band UVB (NBUVB)"
+      },
+      "TB Test required": {
+        "value": "Yes",
+        "evidence": "The individual has been tested for latent TB when required by the prescribing information for the requested agent AND if positive, the individual has begun therapy for active TB;"
+      },
+      "Quantity Limits": {
+        "value": "unspecified",
+        "evidence": "The prescribed dosage is within the program quantity limits based on FDA approved labeled dosage."
+      },
+      "Specialist Types": {
+        "value": "Dermatologist",
+        "evidence": "determined by a board certified dermatologist"
+      },
+      "Initial Authorization Duration(in-months)": {
+        "value": "12",
+        "evidence": "Length of Approval: 12 months"
+      },
+      "Reauthorization Duration(in-months)": {
+        "value": "12",
+        "evidence": "Length of Approval: 12 months"
+      },
+      "Reauthorization Required": {
+        "value": "Yes",
+        "evidence": "Renewal Criteria"
+      },
+      "Reauthorization Requirements Documented in Policy": {
+        "value": "The requested agents may be approved for renewal when ALL of the following criteria are met: 1. The individual has been previously approved for therapy through BCBSMS PA process; 2. The individual has shown clinical improvement (i.e. slowing of disease progression or decrease in symptom severity and/or frequency); 3. The individual does not have any FDA-labeled contraindication(s) to therapy with the requested agent; 4. The individual is not currently being treated with another biologic immunomodulatory agent (i.e., TNF-inhibitor, IL-inhibitor, anti IgE antibody, etc.) or Otezla; AND 5. The prescribed dosage is within the program quantity limits based on FDA-approved labeled dosage.",
+        "evidence": "The requested agents may be approved for renewal when ALL of the following criteria are met: 1. The individual has been previously approved for therapy through BCBSMS PA process; 2. The individual has shown clinical improvement (i.e. slowin"
+      }
+    }
+  },
+  {
+    "filename": "8898-4735285.pdf",
+    "brand": "SOTYKTU",
+    "absent_in_pdf": false,
+    "excluded_hint": true,
+    "access_score": 75,
+    "access_deltas": {
+      "anchor": 50,
+      "age": 0,
+      "steps_brands": 0,
+      "steps_generic": 0,
+      "phototherapy": 0,
+      "tb_test": 0,
+      "initial_auth": 5,
+      "reauth_duration": 0,
+      "specialist": 0,
+      "quantity_limit": 0,
+      "no_steps_bonus": 20
+    },
+    "verification": {
+      "Age": "miss",
+      "Step Therapy Requirements Documented in Policy": "miss",
+      "Number of Steps through Brands": "miss",
+      "Number of Steps through Generic": "miss",
+      "Step through-Phototherapy": "miss",
+      "TB Test required": "miss",
+      "Quantity Limits": "miss",
+      "Specialist Types": "miss",
+      "Initial Authorization Duration(in-months)": "miss",
+      "Reauthorization Duration(in-months)": "miss",
+      "Reauthorization Required": "miss",
+      "Reauthorization Requirements Documented in Policy": "miss"
+    },
+    "citations": {
+      "Age": {
+        "value": "NA",
+        "evidence": "Revised policy statement to state that the following medications are not covered on any BCBSMS Formulary: ... Sotyktu (deucravacitinib)"
+      },
+      "Step Therapy Requirements Documented in Policy": {
+        "value": "NA",
+        "evidence": "Revised policy statement to state that the following medications are not covered on any BCBSMS Formulary: ... Sotyktu (deucravacitinib)"
+      },
+      "Number of Steps through Brands": {
+        "value": "No",
+        "evidence": "Revised policy statement to state that the following medications are not covered on any BCBSMS Formulary: ... Sotyktu (deucravacitinib)"
+      },
+      "Number of Steps through Generic": {
+        "value": "No",
+        "evidence": "Revised policy statement to state that the following medications are not covered on any BCBSMS Formulary: ... Sotyktu (deucravacitinib)"
+      },
+      "Step through-Phototherapy": {
+        "value": "No",
+        "evidence": "Revised policy statement to state that the following medications are not covered on any BCBSMS Formulary: ... Sotyktu (deucravacitinib)"
+      },
+      "TB Test required": {
+        "value": "No",
+        "evidence": "Revised policy statement to state that the following medications are not covered on any BCBSMS Formulary: ... Sotyktu (deucravacitinib)"
+      },
+      "Quantity Limits": {
+        "value": "No",
+        "evidence": "Revised policy statement to state that the following medications are not covered on any BCBSMS Formulary: ... Sotyktu (deucravacitinib)"
+      },
+      "Specialist Types": {
+        "value": "NA",
+        "evidence": "Revised policy statement to state that the following medications are not covered on any BCBSMS Formulary: ... Sotyktu (deucravacitinib)"
+      },
+      "Initial Authorization Duration(in-months)": {
+        "value": "NA",
+        "evidence": "Revised policy statement to state that the following medications are not covered on any BCBSMS Formulary: ... Sotyktu (deucravacitinib)"
+      },
+      "Reauthorization Duration(in-months)": {
+        "value": "NA",
+        "evidence": "Revised policy statement to state that the following medications are not covered on any BCBSMS Formulary: ... Sotyktu (deucravacitinib)"
+      },
+      "Reauthorization Required": {
+        "value": "No",
+        "evidence": "Revised policy statement to state that the following medications are not covered on any BCBSMS Formulary: ... Sotyktu (deucravacitinib)"
+      },
+      "Reauthorization Requirements Documented in Policy": {
+        "value": "NA",
+        "evidence": "Revised policy statement to state that the following medications are not covered on any BCBSMS Formulary: ... Sotyktu (deucravacitinib)"
+      }
+    }
+  },
+  {
+    "filename": "8898-4735285.pdf",
+    "brand": "STELARA",
+    "absent_in_pdf": false,
+    "excluded_hint": true,
+    "access_score": 30,
+    "access_deltas": {
+      "anchor": 50,
+      "age": 0,
+      "steps_brands": 0,
+      "steps_generic": -5,
+      "phototherapy": 0,
+      "tb_test": -5,
+      "initial_auth": 0,
+      "reauth_duration": 0,
+      "specialist": -5,
+      "quantity_limit": -5,
+      "no_steps_bonus": 0
+    },
+    "verification": {
+      "Age": "exact",
+      "Step Therapy Requirements Documented in Policy": "miss",
+      "Number of Steps through Brands": "miss",
+      "Number of Steps through Generic": "exact",
+      "Step through-Phototherapy": "exact",
+      "TB Test required": "exact",
+      "Quantity Limits": "miss",
+      "Specialist Types": "exact",
+      "Initial Authorization Duration(in-months)": "exact",
+      "Reauthorization Duration(in-months)": "exact",
+      "Reauthorization Required": "exact",
+      "Reauthorization Requirements Documented in Policy": "miss"
+    },
+    "citations": {
+      "Age": {
+        "value": ">=6",
+        "evidence": "The individual is 6 years of age or older and the request is for Cosentyx, Stelara, or Taltz;"
+      },
+      "Step Therapy Requirements Documented in Policy": {
+        "value": "Table 1: Pharmacy Preferred / Non-Preferred Agents... Psoriasis (PS) Cosentyx, Enbrel, Hadlima, Otezla, Simlandi, Skyrizi, Stelara, Tremfya... 3. ONE of the following: a. The individual has failed (see definition of Failure in Policy Guidelines section) previous treatment with at least ONE of the listed conventional agents;... 5. If request is for a non-preferred agent, then ONE of the following: a. The individual's medication history indicates trial and failure of the required number of preferred biologic agents (See Preferred Agent table)",
+        "evidence": "Table 1: Pharmacy Preferred / Non-Preferred Agents... Psoriasis (PS) Cosentyx, Enbrel, Hadlima, Otezla, Simlandi, Skyrizi, Stelara, Tremfya... 3. ONE of the following: a. The individual has failed (see definition of Failure in Policy Guidel"
+      },
+      "Number of Steps through Brands": {
+        "value": "No",
+        "evidence": "Table 1: Pharmacy Preferred / Non-Preferred Agents... Psoriasis (PS) Cosentyx, Enbrel, Hadlima, Otezla, Simlandi, Skyrizi, Stelara, Tremfya"
+      },
+      "Number of Steps through Generic": {
+        "value": "1",
+        "evidence": "The individual has failed (see definition of Failure in Policy Guidelines section) previous treatment with at least ONE of the listed conventional agents;"
+      },
+      "Step through-Phototherapy": {
+        "value": "No",
+        "evidence": "The individual has failed (see definition of Failure in Policy Guidelines section) previous treatment with at least ONE of the listed conventional agents;"
+      },
+      "TB Test required": {
+        "value": "Yes",
+        "evidence": "The individual has been tested for latent TB when required by the prescribing information for the requested agent AND if positive, the individual has begun therapy for active TB;"
+      },
+      "Quantity Limits": {
+        "value": "If request is for Stelara 90mg, the individual weighs >100kg; The prescribed dosage is within the program quantity limits based on FDA approved labeled dosage.",
+        "evidence": "If request is for Stelara 90mg, the individual weighs >100kg;... The prescribed dosage is within the program quantity limits based on FDA approved labeled dosage."
+      },
+      "Specialist Types": {
+        "value": "Dermatologist",
+        "evidence": "determined by a board certified dermatologist"
+      },
+      "Initial Authorization Duration(in-months)": {
+        "value": "12",
+        "evidence": "Length of Approval: 12 months with exceptions detailed below"
+      },
+      "Reauthorization Duration(in-months)": {
+        "value": "12",
+        "evidence": "Length of Approval: 12 months"
+      },
+      "Reauthorization Required": {
+        "value": "Yes",
+        "evidence": "Renewal Criteria"
+      },
+      "Reauthorization Requirements Documented in Policy": {
+        "value": "The requested agents may be approved for renewal when ALL of the following criteria are met: 1. The individual has been previously approved for therapy through BCBSMS PA process; 2. The individual has shown clinical improvement (i.e. slowing of disease progression or decrease in symptom severity and/or frequency); 3. The individual does not have any FDA-labeled contraindication(s) to therapy with the requested agent; 4. The individual is not currently being treated with another biologic immunomodulatory agent (i.e., TNF-inhibitor, IL-inhibitor, anti IgE antibody, etc.) or Otezla; AND 5. The prescribed dosage is within the program quantity limits based on FDA-approved labeled dosage.",
+        "evidence": "The requested agents may be approved for renewal when ALL of the following criteria are met: 1. The individual has been previously approved for therapy through BCBSMS PA process; 2. The individual has shown clinical improvement (i.e. slowin"
+      }
+    }
+  },
+  {
+    "filename": "8898-4735285.pdf",
+    "brand": "TALTZ",
+    "absent_in_pdf": false,
+    "excluded_hint": false,
+    "access_score": 15,
+    "access_deltas": {
+      "anchor": 50,
+      "age": 0,
+      "steps_brands": -20,
+      "steps_generic": -5,
+      "phototherapy": 0,
+      "tb_test": -5,
+      "initial_auth": 0,
+      "reauth_duration": 0,
+      "specialist": -5,
+      "quantity_limit": 0,
+      "no_steps_bonus": 0
+    },
+    "verification": {
+      "Age": "exact",
+      "Step Therapy Requirements Documented in Policy": "miss",
+      "Number of Steps through Brands": "exact",
+      "Number of Steps through Generic": "exact",
+      "Step through-Phototherapy": "exact",
+      "TB Test required": "exact",
+      "Quantity Limits": "exact",
+      "Specialist Types": "exact",
+      "Initial Authorization Duration(in-months)": "exact",
+      "Reauthorization Duration(in-months)": "exact",
+      "Reauthorization Required": "exact",
+      "Reauthorization Requirements Documented in Policy": "miss"
+    },
+    "citations": {
+      "Age": {
+        "value": ">=6",
+        "evidence": "The individual is 6 years of age or older and the request is for Cosentyx, Stelara, or Taltz"
+      },
+      "Step Therapy Requirements Documented in Policy": {
+        "value": "Table 1: Pharmacy Preferred / Non-Preferred Agents ... Psoriasis (PS) ... Step 1 Preferred Agents Cosentyx, Enbrel, Hadlima, Otezla, Simlandi, Skyrizi, Stelara, Tremfya ... Step 3 Non-Preferred Agents Siliq, Taltz (requires failure of 3 Step 1 agents) ... 3. ONE of the following: a. The individual has failed (see definition of Failure in Policy Guidelines section) previous treatment with at least ONE of the listed conventional agents; ... 5. If request is for a non-preferred agent, then ONE of the following: a. The individual's medication history indicates trial and failure of the required number of preferred biologic agents (See Preferred Agent table)",
+        "evidence": "Table 1: Pharmacy Preferred / Non-Preferred Agents ... Psoriasis (PS) ... Step 1 Preferred Agents Cosentyx, Enbrel, Hadlima, Otezla, Simlandi, Skyrizi, Stelara, Tremfya ... Step 3 Non-Preferred Agents Siliq, Taltz (requires failure of 3 Ste"
+      },
+      "Number of Steps through Brands": {
+        "value": "3",
+        "evidence": "Taltz (requires failure of 3 Step 1 agents)"
+      },
+      "Number of Steps through Generic": {
+        "value": "1",
+        "evidence": "The individual has failed (see definition of Failure in Policy Guidelines section) previous treatment with at least ONE of the listed conventional agents"
+      },
+      "Step through-Phototherapy": {
+        "value": "No",
+        "evidence": "The individual has failed (see definition of Failure in Policy Guidelines section) previous treatment with at least ONE of the listed conventional agents"
+      },
+      "TB Test required": {
+        "value": "Yes",
+        "evidence": "The individual has been tested for latent TB when required by the prescribing information for the requested agent AND if positive, the individual has begun therapy for active TB"
+      },
+      "Quantity Limits": {
+        "value": "unspecified",
+        "evidence": "The prescribed dosage is within the program quantity limits based on FDA approved labeled dosage."
+      },
+      "Specialist Types": {
+        "value": "Dermatologist",
+        "evidence": "determined by a board certified dermatologist"
+      },
+      "Initial Authorization Duration(in-months)": {
+        "value": "12",
+        "evidence": "Length of Approval: 12 months with exceptions detailed below"
+      },
+      "Reauthorization Duration(in-months)": {
+        "value": "12",
+        "evidence": "Length of Approval: 12 months"
+      },
+      "Reauthorization Required": {
+        "value": "Yes",
+        "evidence": "Renewal Criteria"
+      },
+      "Reauthorization Requirements Documented in Policy": {
+        "value": "The requested agents may be approved for renewal when ALL of the following criteria are met: 1. The individual has been previously approved for therapy through BCBSMS PA process; 2. The individual has shown clinical improvement (i.e. slowing of disease progression or decrease in symptom severity and/or frequency); 3. The individual does not have any FDA-labeled contraindication(s) to therapy with the requested agent; 4. The individual is not currently being treated with another biologic immunomodulatory agent (i.e., TNF-inhibitor, IL-inhibitor, anti IgE antibody, etc.) or Otezla; AND 5. The prescribed dosage is within the program quantity limits based on FDA-approved labeled dosage.",
+        "evidence": "The requested agents may be approved for renewal when ALL of the following criteria are met: 1. The individual has been previously approved for therapy through BCBSMS PA process; 2. The individual has shown clinical improvement (i.e. slowin"
+      }
+    }
+  },
+  {
+    "filename": "8898-4735285.pdf",
+    "brand": "TREMFYA",
+    "absent_in_pdf": false,
+    "excluded_hint": false,
+    "access_score": 30,
+    "access_deltas": {
+      "anchor": 50,
+      "age": -5,
+      "steps_brands": 0,
+      "steps_generic": -5,
+      "phototherapy": 0,
+      "tb_test": -5,
+      "initial_auth": 0,
+      "reauth_duration": 0,
+      "specialist": -5,
+      "quantity_limit": 0,
+      "no_steps_bonus": 0
+    },
+    "verification": {
+      "Age": "exact",
+      "Step Therapy Requirements Documented in Policy": "miss",
+      "Number of Steps through Brands": "miss",
+      "Number of Steps through Generic": "miss",
+      "Step through-Phototherapy": "miss",
+      "TB Test required": "exact",
+      "Quantity Limits": "exact",
+      "Specialist Types": "exact",
+      "Initial Authorization Duration(in-months)": "exact",
+      "Reauthorization Duration(in-months)": "exact",
+      "Reauthorization Required": "exact",
+      "Reauthorization Requirements Documented in Policy": "miss"
+    },
+    "citations": {
+      "Age": {
+        "value": ">=18",
+        "evidence": "The individual is 18 years of age or older;"
+      },
+      "Step Therapy Requirements Documented in Policy": {
+        "value": "Table 1: Pharmacy Preferred / Non-Preferred Agents...Psoriasis (PS) Cosentyx, Enbrel, Hadlima, Otezla, Simlandi, Skyrizi, Stelara, Tremfya...Conventional Agent Prerequisites by Indication...Psoriasis (PS) Methotrexate Cyclosporine Psoralen (methoxsalen or acitretin) with UVA radiation UVB & coal tar on ditranol Acitretin Narrow Band UVB (NBUVB)",
+        "evidence": "Table 1: Pharmacy Preferred / Non-Preferred Agents...Psoriasis (PS) Cosentyx, Enbrel, Hadlima, Otezla, Simlandi, Skyrizi, Stelara, Tremfya...Conventional Agent Prerequisites by Indication...Psoriasis (PS) Methotrexate Cyclosporine Psoralen "
+      },
+      "Number of Steps through Brands": {
+        "value": "No",
+        "evidence": "Table 1: Pharmacy Preferred / Non-Preferred Agents...Psoriasis (PS) Cosentyx, Enbrel, Hadlima, Otezla, Simlandi, Skyrizi, Stelara, Tremfya"
+      },
+      "Number of Steps through Generic": {
+        "value": "1",
+        "evidence": "The individual has failed (>3 months use) previous treatment with at least ONE of the listed conventional agents;"
+      },
+      "Step through-Phototherapy": {
+        "value": "No",
+        "evidence": "The individual has failed (>3 months use) previous treatment with at least ONE of the listed conventional agents;"
+      },
+      "TB Test required": {
+        "value": "Yes",
+        "evidence": "The individual has been tested for latent TB when required by the prescribing information for the requested agent AND if positive, the individual has begun therapy for active TB;"
+      },
+      "Quantity Limits": {
+        "value": "unspecified",
+        "evidence": "The prescribed dosage is within the program quantity limits based on FDA approved labeled dosage."
+      },
+      "Specialist Types": {
+        "value": "Dermatologist",
+        "evidence": "determined by a board certified dermatologist"
+      },
+      "Initial Authorization Duration(in-months)": {
+        "value": "12",
+        "evidence": "Length of Approval: 12 months with exceptions detailed below"
+      },
+      "Reauthorization Duration(in-months)": {
+        "value": "12",
+        "evidence": "Length of Approval: 12 months"
+      },
+      "Reauthorization Required": {
+        "value": "Yes",
+        "evidence": "Renewal Criteria"
+      },
+      "Reauthorization Requirements Documented in Policy": {
+        "value": "The requested agents may be approved for renewal when ALL of the following criteria are met: 1. The individual has been previously approved for therapy through BCBSMS PA process; 2. The individual has shown clinical improvement (i.e. slowing of disease progression or decrease in symptom severity and/or frequency); 3. The individual does not have any FDA-labeled contraindication(s) to therapy with the requested agent; 4. The individual is not currently being treated with another biologic immunomodulatory agent (i.e., TNF-inhibitor, IL-inhibitor, anti IgE antibody, etc.) or Otezla; AND 5. The prescribed dosage is within the program quantity limits based on FDA-approved labeled dosage.",
+        "evidence": "The requested agents may be approved for renewal when ALL of the following criteria are met: 1. The individual has been previously approved for therapy through BCBSMS PA process; 2. The individual has shown clinical improvement (i.e. slowin"
+      }
+    }
+  }
+]

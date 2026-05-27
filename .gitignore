@@ -1,0 +1,31 @@
+# Claude Code local state (contains API keys captured in approval history)
+.claude/
+
+# LLM response cache (SQLite databases)
+cache/
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# Python bytecode
+__pycache__/
+*.pyc
+*.pyo
+
+# Environment / secrets
+.env
+.env.*
+*.env
+secrets.json
+credentials.json
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS
+.DS_Store
+Thumbs.db
