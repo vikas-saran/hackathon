@@ -6,7 +6,7 @@ Single-file pipeline:
 Usage:
     pip install openai openpyxl PyMuPDF
     export GROQ_API_KEY=...        # or set LLM_API_KEY for any OpenAI-compatible host
-    python submission.py --pdf-dir ./Sample_PsO_ADS_Track \\
+    python main.py --pdf-dir ./Sample_PsO_ADS_Track \\
                          --xlsx    ./PA_Business_Rules.xlsx \\
                          --output  ./result.csv
 
@@ -26,13 +26,13 @@ Per organizer rules (2026-05-25 meeting):
     is preserved in the diagnostics JSON for the qualitative writeup.
 
 Self-test (no API calls; verifies deterministic helpers):
-    python submission.py --selftest
+    python main.py --selftest
 
 Inspect submission rows / sanity-check inputs:
-    python submission.py --inspect
+    python main.py --inspect
 
 Smoke one row end-to-end (requires API key):
-    python submission.py --smoke <filename.pdf> <BRAND>
+    python main.py --smoke <filename.pdf> <BRAND>
 """
 
 from __future__ import annotations
@@ -1277,6 +1277,83 @@ def empty_bundle_defaults() -> dict[str, dict[str, str]]:
     }
 
 
+def _bundle_na_fields(bundle: dict[str, dict[str, str]]) -> list[str]:
+    """List bundle fields that came back as bare 'NA' (i.e. the LLM defaulted
+    rather than extracting evidence). Used to gate the 2-pass NA-refill.
+
+    Reauthorization Required defaults to 'No' (not 'NA'), so it's excluded
+    from the count - a 'No' there is a real signal, not a default."""
+    na = []
+    for name in BUNDLE_PARAM_ORDER:
+        entry = bundle.get(name, {}) or {}
+        if not isinstance(entry, dict):
+            continue
+        v = str(entry.get("value", "")).strip()
+        if v.upper() == "NA":
+            na.append(name)
+    return na
+
+
+def build_refill_prompt(
+    *,
+    brand: str,
+    na_field_names: list[str],
+    fda_label_age: Any,
+    excluded_hint: bool,
+    field_labeled_evidence: str,
+    previous_values: dict[str, str],
+) -> str:
+    """Build a tightly-scoped second-pass prompt. Re-asks ONLY the NA fields
+    from pass 1, with a directive telling the model that the prior pass missed
+    these. Same evidence excerpt (the gate said evidence quality wasn't the
+    issue); different framing."""
+    field_defs: list[str] = []
+    for name in na_field_names:
+        spec = PARAMS[name]
+        field_defs.append(
+            f"### {name}\nDefault: {spec.default}\nSchema: {spec.schema_hint}\n"
+            f"Definition:\n{spec.definition}\n"
+        )
+    fda_clause = (
+        f"FDA-labeled minimum age for {brand}: {fda_label_age}.\n"
+        if fda_label_age and fda_label_age != "NA"
+        else ""
+    )
+    excl_clause = (
+        f"NOTE: {brand} appears EXCLUDED from this formulary.\n"
+        if excluded_hint
+        else ""
+    )
+    prior_summary = "\n".join(
+        f"  {n}: {previous_values.get(n, 'NA')}" for n in BUNDLE_PARAM_ORDER
+    )
+    body = (
+        "You previously extracted Prior Authorization parameters from this "
+        f"policy for {brand}. The fields below came back as 'NA' (default). "
+        "Re-examine the EVIDENCE block carefully — many large multi-drug "
+        "formularies hold the relevant criteria several pages away from the "
+        "brand-name catalog row. Update any field where the policy text "
+        "actually supports a value; keep 'NA' for any field genuinely silent.\n\n"
+        f"{fda_clause}{excl_clause}\n"
+        "Pass-1 values (for context, not to be repeated):\n"
+        f"{prior_summary}\n\n"
+        "Re-examine ONLY these fields:\n\n"
+        + "\n".join(field_defs)
+        + "\nReturn a JSON object whose keys are the field names listed above. "
+        "Each value MUST be a dict with 'value', 'evidence' (8-300 char "
+        "verbatim quote from the policy, or '' if you keep NA), and "
+        "'confidence' ('high' | 'medium' | 'low').\n\n"
+        + _VALUE_CONVENTIONS
+        + "\n"
+        + _COUNTING_LOGIC
+        + "\n"
+        + "EVIDENCE>>>\n"
+        + field_labeled_evidence
+        + "\n<<<END EVIDENCE\n"
+    )
+    return body
+
+
 # ----- Auto brand discovery prompt --------------------------------------------
 # Used when no Submissions tab is supplied: one LLM call returns the list of
 # drug brand names a policy covers (or excludes). Then we run our normal
@@ -1738,6 +1815,143 @@ def score(p: dict[str, Any], *, fda_label_age: Any = None) -> int:
     return bucket_score(_raw_score(p, fda_label_age=fda_label_age))
 
 
+def _age_reason(v: Any, delta: int, fda_label_age: Any) -> str:
+    s = _norm(v).lower()
+    if _is_na(s):
+        return "age not specified — no impact"
+    if "fda" in s:
+        return "policy defers to FDA label — parity"
+    if delta == 0:
+        fda_n = _parse_int(fda_label_age) if fda_label_age is not None else None
+        if fda_n is not None:
+            return f"threshold {_norm(v)} <= FDA label ({fda_n}) — parity"
+        return "threshold below adult cutoff — no penalty"
+    return "policy threshold stricter than FDA label"
+
+
+def _count_reason(v: Any, delta: int, kind: str) -> str:
+    n = _parse_int(v)
+    if delta == 0:
+        return f"no {kind} steps required"
+    return f"{n} {kind} step(s) (delta capped)"
+
+
+def _phototherapy_reason(v: Any, delta: int) -> str:
+    if delta == 0:
+        return "phototherapy not required (or bypassable)"
+    return "phototherapy required as a mandatory step"
+
+
+def _tb_reason(v: Any, delta: int) -> str:
+    return "TB test required" if delta < 0 else "TB test not required / not mentioned"
+
+
+def _initial_auth_reason(v: Any, delta: int) -> str:
+    s = _norm(v).lower()
+    if delta > 0:
+        return "PA exists but duration unspecified — partial bonus"
+    if delta < 0:
+        n = _parse_int(v)
+        return f"initial duration {n} month(s) < 12 — short-grant penalty"
+    if _is_na(s):
+        return "no PA documented"
+    return "initial duration >= 12 months"
+
+
+def _reauth_duration_reason(v: Any, delta: int) -> str:
+    if delta < 0:
+        n = _parse_int(v)
+        return f"reauth duration {n} month(s) < 12 — short-grant penalty"
+    s = _norm(v).lower()
+    if "unspecified" in s or _is_na(s):
+        return "reauth duration not stated / not required"
+    return "reauth duration >= 12 months"
+
+
+def _specialist_reason(v: Any, delta: int) -> str:
+    if delta == 0:
+        s = _norm(v)
+        if _is_na(s):
+            return "no specialist restriction"
+        return "multiple specialties accepted — no penalty"
+    return "single specialty required"
+
+
+def _quantity_reason(v: Any, delta: int) -> str:
+    s = _norm(v).lower()
+    if _is_na(s) or s == "no":
+        return "no quantity limit"
+    return "explicit quantity limit"
+
+
+def _no_steps_bonus_reason(p: dict[str, Any], delta: int) -> str:
+    if delta > 0:
+        return "all step fields = 0/NA and age open — all-clear bonus"
+    return "not all step fields cleared — no bonus"
+
+
+def score_contributions(
+    p: dict[str, Any],
+    deltas: dict[str, int],
+    *,
+    fda_label_age: Any = None,
+) -> list[dict[str, Any]]:
+    """Build a human-readable per-parameter contribution list.
+
+    Joins each delta with the param value that drove it and a short reason
+    string, so diagnostics readers can audit 'why did this row score X'
+    without decoding internal delta keys."""
+    return [
+        {"param": "Anchor (FDA parity)", "value": None,
+         "delta": deltas["anchor"],
+         "reason": "rubric anchor (50 = FDA-label parity)"},
+        {"param": "Age", "value": _norm(p.get("Age")),
+         "delta": deltas["age"],
+         "reason": _age_reason(p.get("Age"), deltas["age"], fda_label_age)},
+        {"param": "Number of Steps through Brands",
+         "value": _norm(p.get("Number of Steps through Brands")),
+         "delta": deltas["steps_brands"],
+         "reason": _count_reason(p.get("Number of Steps through Brands"),
+                                  deltas["steps_brands"], "branded")},
+        {"param": "Number of Steps through Generic",
+         "value": _norm(p.get("Number of Steps through Generic")),
+         "delta": deltas["steps_generic"],
+         "reason": _count_reason(p.get("Number of Steps through Generic"),
+                                  deltas["steps_generic"], "generic")},
+        {"param": "Step through-Phototherapy",
+         "value": _norm(p.get("Step through-Phototherapy")),
+         "delta": deltas["phototherapy"],
+         "reason": _phototherapy_reason(p.get("Step through-Phototherapy"),
+                                         deltas["phototherapy"])},
+        {"param": "TB Test required", "value": _norm(p.get("TB Test required")),
+         "delta": deltas["tb_test"],
+         "reason": _tb_reason(p.get("TB Test required"), deltas["tb_test"])},
+        {"param": "Initial Authorization Duration(in-months)",
+         "value": _norm(p.get("Initial Authorization Duration(in-months)")),
+         "delta": deltas["initial_auth"],
+         "reason": _initial_auth_reason(
+             p.get("Initial Authorization Duration(in-months)"),
+             deltas["initial_auth"])},
+        {"param": "Reauthorization Duration(in-months)",
+         "value": _norm(p.get("Reauthorization Duration(in-months)")),
+         "delta": deltas["reauth_duration"],
+         "reason": _reauth_duration_reason(
+             p.get("Reauthorization Duration(in-months)"),
+             deltas["reauth_duration"])},
+        {"param": "Specialist Types", "value": _norm(p.get("Specialist Types")),
+         "delta": deltas["specialist"],
+         "reason": _specialist_reason(p.get("Specialist Types"),
+                                       deltas["specialist"])},
+        {"param": "Quantity Limits", "value": _norm(p.get("Quantity Limits")),
+         "delta": deltas["quantity_limit"],
+         "reason": _quantity_reason(p.get("Quantity Limits"),
+                                     deltas["quantity_limit"])},
+        {"param": "No-steps bonus", "value": None,
+         "delta": deltas["no_steps_bonus"],
+         "reason": _no_steps_bonus_reason(p, deltas["no_steps_bonus"])},
+    ]
+
+
 def score_with_breakdown(
     p: dict[str, Any],
     *,
@@ -1765,6 +1979,7 @@ def score_with_breakdown(
         "raw_score": raw,
         "raw_total": raw_total,
         "deltas": deltas,
+        "contributions": score_contributions(p, deltas, fda_label_age=fda_label_age),
         "no_policy_override": no_policy,
     }
 
@@ -1836,7 +2051,93 @@ def fix_age_with_fda_fallback(p: dict[str, Any], brand: str | None) -> dict[str,
     return p
 
 
-def apply_all(p: dict[str, Any], *, brand: str | None = None) -> dict[str, Any]:
+# Deferred-PA clause: a Preferred Specialty Management Policy where the only
+# brand-specific text is a single sentence delegating PA criteria to a separate
+# policy document. Cigna's template phrasing is:
+#   "Approve <Brand> (initial therapy for a duration as directed or 1 year for
+#    a patient continuing therapy) if the patient meets the standard ...
+#    <Brand> Prior Authorization Policy criteria."
+# When this pattern is the brand's only mention of PA terms, the LLM tends to
+# misattribute step-therapy / specialist / reauth quotes from neighbouring
+# drug sections. This fix snaps those fields back to NA, sets Initial=NA and
+# Reauth Duration=12 (the clause's "1 year") to match the policy text.
+_DEFERRED_PA_RX = re.compile(
+    r"Approve\s+{brand}\s*\(\s*initial\s+therapy\s+for\s+a\s+duration\s+as\s+directed"
+    r"\s+or\s+1\s+year\s+for\s+a\s+patient\s+continuing\s+therapy\s*\)"
+    r".{{0,400}}?meets\s+the\s+standard.{{0,200}}?{brand}\s+Prior\s*\n?\s*Authorization\s+Policy\s+criteria",
+    re.IGNORECASE | re.DOTALL,
+)
+
+
+def detect_deferred_pa_clause(pdf_text: str, brand: str | None) -> str:
+    """Return the matched deferred-PA clause text for the brand, or ''.
+    Only matches when the brand-specific clause is a pure delegation to a
+    separate brand-named PA policy (see _DEFERRED_PA_RX)."""
+    if not pdf_text or not brand:
+        return ""
+    rx = re.compile(
+        _DEFERRED_PA_RX.pattern.format(brand=re.escape(brand)),
+        _DEFERRED_PA_RX.flags,
+    )
+    m = rx.search(pdf_text)
+    return m.group(0) if m else ""
+
+
+def fix_deferred_brand_clause(
+    p: dict[str, Any], brand: str | None, pdf_text: str | None
+) -> dict[str, Any]:
+    """If the PDF's only brand-specific clause delegates PA to another policy,
+    blank out fields whose evidence must have come from a neighbouring drug,
+    and snap Initial/Reauth durations to match the clause's literal wording."""
+    if not pdf_text or not brand:
+        return p
+    clause = detect_deferred_pa_clause(pdf_text, brand)
+    if not clause:
+        return p
+    # Off-brand fields → NA. The deferring clause is silent on these; any
+    # non-NA value in the extracted bundle was pulled from another drug's
+    # section in the same PDF.
+    for field_name in (
+        "Step Therapy Requirements Documented in Policy",
+        "Number of Steps through Brands",
+        "Number of Steps through Generic",
+        "Step through-Phototherapy",
+        "TB Test required",
+        "Quantity Limits",
+        "Specialist Types",
+    ):
+        p[field_name] = "NA"
+    # Initial: clause says "duration as directed" → NA (downstream
+    # fix_initial_auth_duration will coerce to "Unspecified").
+    p["Initial Authorization Duration(in-months)"] = "NA"
+    # Continuation: clause says "1 year for a patient continuing therapy".
+    p["Reauthorization Duration(in-months)"] = "12"
+    p["Reauthorization Required"] = "Yes"
+    # Replace any borrowed reauth quote with the clause's own deferral text.
+    p["Reauthorization Requirements Documented in Policy"] = (
+        f"Patient meets the standard {brand} Prior Authorization Policy criteria; "
+        "1 year approved for a patient continuing therapy."
+    )
+    # Age: the deferring clause delegates to the standard <brand> PA Policy,
+    # which for Age means the FDA-labeled minimum. Seed from the FDA table
+    # only when Age wasn't already extracted (NA / deferred sentinel) so the
+    # LLM-then-postprocess path can keep a real value (e.g. ">=4" from
+    # Appendix A) when one was found.
+    if _is_na(p.get("Age")) or is_deferred_to_label(p.get("Age")):
+        fda_age = fda_age_for(brand)
+        if fda_age != "NA":
+            p["Age"] = fda_age
+    return p
+
+
+def apply_all(
+    p: dict[str, Any],
+    *,
+    brand: str | None = None,
+    pdf_text: str | None = None,
+) -> dict[str, Any]:
+    if brand and pdf_text:
+        fix_deferred_brand_clause(p, brand, pdf_text)
     fix_initial_auth_duration(p)
     fix_reauth_required(p)
     fix_reauth_duration_consistency(p)
@@ -2416,6 +2717,7 @@ _FORMULARY_BOOK_THRESHOLDS = {
     "min_chars": 100_000,
     "min_products_affected": 8,
     "min_coverage_duration": 5,
+    "min_target_agent": 8,
 }
 
 
@@ -2423,22 +2725,25 @@ def _is_formulary_book(full_text: str) -> bool:
     """Heuristic: does this PDF look like a multi-drug formulary book rather
     than a single-drug PA policy?
 
-    Signature: lots of repeating 'Products Affected' rows (one per drug) plus
-    'Coverage Duration' columns. PDF text-extraction often inserts newlines
-    inside multi-word column headers, so we match with whitespace-flexible
-    regexes rather than literal counts. A single-drug PA policy has at most
-    1-2 of each; a Medicare/Medicaid formulary book has dozens.
+    Two vendor signatures match here:
+      - Express Scripts / CVS style: 'Products Affected' header above each
+        drug entry plus 'Coverage Duration' columns. Single-drug PA policies
+        have at most 1-2 of each; a Medicare/Medicaid formulary book has dozens.
+      - HCSC / Prime Therapeutics style: 'Target Brand Agent' / 'Target
+        Generic Agent' column headers repeated once per drug entry.
+    Either signature is sufficient. PDF text-extraction often inserts newlines
+    inside multi-word column headers, so we use whitespace-flexible regexes.
     """
     t = full_text
     if len(t) < _FORMULARY_BOOK_THRESHOLDS["min_chars"]:
         return False
     pa = len(re.findall(r"Products\s+Affected", t))
-    if pa < _FORMULARY_BOOK_THRESHOLDS["min_products_affected"]:
-        return False
     cd = len(re.findall(r"Coverage\s+Duration", t))
-    if cd < _FORMULARY_BOOK_THRESHOLDS["min_coverage_duration"]:
-        return False
-    return True
+    es_style = (pa >= _FORMULARY_BOOK_THRESHOLDS["min_products_affected"]
+                and cd >= _FORMULARY_BOOK_THRESHOLDS["min_coverage_duration"])
+    tga = len(re.findall(r"Target\s+Brand\s+Agent", t))
+    pt_style = tga >= _FORMULARY_BOOK_THRESHOLDS["min_target_agent"]
+    return es_style or pt_style
 
 
 _PSO_ENUM_PREFIX = r"(?:\(?[A-Z][.\)]|\d+[.\)])"
@@ -2576,6 +2881,95 @@ def _find_continued_therapy_section(full_text: str, *, max_window: int = 8_000) 
     return full_text[start : min(end, start + max_window)]
 
 
+def _find_quantity_limits_section(full_text: str, *, max_window: int = 1500) -> str:
+    """Locate the 'Quantity Limit(s)' / 'Quantity Level Limit' / 'Dose limit'
+    section in PA policies.
+
+    In multi-indication clinical policies (Express Scripts / Optum / UHC) the
+    QL block is its own short section outside the PsO indication body; the
+    PsO-only retrieval window misses it and the LLM defaults Quantity Limits to
+    NA. Returning the QL block lets the per-group evidence carry the actual
+    Quantity Level Limit text to the model.
+    """
+    m = re.search(
+        r"(?im)^[ \t]*(?:"
+        r"Quantity\s+Limits?"
+        r"|Quantity\s+Level\s+Limits?"
+        r"|Quantity\s+Limitations?"
+        r"|Dose\s+Limit(?:ation)?s?"
+        r"|Maximum\s+Quantity"
+        r"|Supply\s+Limit"
+        r")[ \t]*:?[^\n]*\n",
+        full_text,
+    )
+    if not m:
+        return ""
+    start = m.start()
+    rest = full_text[m.end():]
+    end_match = re.search(
+        r"(?im)^[ \t]*(?:Criteria\s+for|Continuation\s+of|Continued\s+Therapy"
+        r"|Prescriber\s+Specialt|Other\s*$|Dosage|POLICY\s*$|REFERENCES"
+        r"|Required\s+Documentation|Appendix|Indications?|Background)",
+        rest,
+    )
+    end = m.end() + (end_match.start() if end_match else max_window)
+    return full_text[start : min(end, start + max_window, len(full_text))]
+
+
+def _find_age_section(full_text: str, *, max_window: int = 1500) -> str:
+    """Locate an Age / Pediatric / Minimum Age section block, plus any sentence
+    naming a numerical age threshold near the start of the document.
+
+    UnitedHealth single-brand PA policies bury Age in either an 'Age
+    Restrictions' header or a single sentence ('patient is N years of age and
+    older'). The per-field Age group regex catches the sentence form but the
+    page-level filter sometimes drops the surrounding context. This helper
+    returns either the headered block (preferred) or the first sentence
+    matching the age-threshold pattern with its surrounding paragraph.
+    """
+    m = re.search(
+        r"(?im)^[ \t]*(?:"
+        r"Age\s+Restrictions?"
+        r"|Minimum\s+Age"
+        r"|Pediatric\s+(?:Use|Approval|Patients?|Considerations?)"
+        r"|Age\s+Limit(?:ation)?s?"
+        r"|Patient\s+Age"
+        r")[ \t]*:?[^\n]*\n",
+        full_text,
+    )
+    if m:
+        start = m.start()
+        rest = full_text[m.end():]
+        end_match = re.search(
+            r"(?im)^[ \t]*(?:Criteria\s+for|Continuation\s+of|Continued\s+Therapy"
+            r"|Prescriber\s+Specialt|Quantity\s+Limits?|Other\s*$|Dosage"
+            r"|POLICY\s*$|REFERENCES|Required\s+Documentation|Appendix"
+            r"|Indications?|Background)",
+            rest,
+        )
+        end = m.end() + (end_match.start() if end_match else max_window)
+        return full_text[start : min(end, start + max_window, len(full_text))]
+    # Fallback: locate the first numerical-age sentence and return its window.
+    # Handles inline phrasings like 'Patient is > 18 years of age',
+    # 'member is 18 years of age or older', 'Children >= 6 years'.
+    s = re.search(
+        r"(?i)(?:patient|member|child(?:ren)?|adolescent)\s+(?:is\s+)?"
+        r"(?:>=?|at\s+least|>\s*|≥\s*)?\s*\d+\s*(?:years?|yrs?)\s+"
+        r"(?:of\s+age|or\s+older|and\s+older)",
+        full_text,
+    )
+    if not s:
+        s = re.search(
+            r"(?i)(?:>=?|≥|at\s+least)\s*\d+\s*(?:years?|yrs?)\s+(?:and\s+)?older",
+            full_text,
+        )
+    if not s:
+        return ""
+    start = max(0, s.start() - 200)
+    end = min(len(full_text), s.end() + max_window - 200)
+    return full_text[start:end]
+
+
 def _is_multi_indication_clinical_policy(full_text: str) -> bool:
     """Heuristic: does this PDF look like a multi-indication clinical policy
     (one document covering Plaque Psoriasis + IBD + RA + PsA + etc., each as
@@ -2698,14 +3092,25 @@ def build_field_labeled_evidence(
     if _is_formulary_book(full_text):
         brand_window = _find_brand_section_window(full_text, brand)
 
-    # When a usable brand window is found in a formulary book, that window
-    # IS the policy for this drug. Per-field groups would only pull text
-    # from OTHER drugs (different renewal criteria, unrelated TB clauses,
-    # etc.) and waste ~1.5K tokens per call on noise. Emit only the brand
-    # window in that case - cuts total prompt size by ~22% and removes
-    # cross-drug bleed risk.
+    # Sanity gate: only use the brand window when it carries clinical content.
+    # Some formularies (HCSC/Prime Therapeutics style) repeat each drug name
+    # in a front-of-book catalog table AND in a back-of-book shared criteria
+    # block. The brand-anchor regex grabs the first occurrence (catalog table)
+    # by default, which has dose/codes but no PA criteria. When that happens,
+    # the window is just rows of unrelated drug entries with no "psoriasis"
+    # mention - fall through to Stage B's page scorer instead.
     if brand_window:
-        return f"[Formulary Brand Row - scoped to {brand}]\n{brand_window}"
+        clinical_signals = ("psoriasis", "treatment of ps", "bsa", "conventional agent")
+        bw_lower = brand_window.lower()
+        if any(sig in bw_lower for sig in clinical_signals):
+            # The window is the policy for this drug. Per-field groups would
+            # only pull text from OTHER drugs (different renewal criteria,
+            # unrelated TB clauses, etc.) and waste ~1.5K tokens per call on
+            # noise. Emit only the brand window - cuts total prompt size by
+            # ~22% and removes cross-drug bleed risk.
+            return f"[Formulary Brand Row - scoped to {brand}]\n{brand_window}"
+        # Catalog-only window: discard and let Stage B run.
+        brand_window = ""
 
     # Stage A'': multi-indication clinical policy windowing. Same idea as the
     # formulary brand-window, but scoped to the PsO indication section + the
@@ -2715,12 +3120,20 @@ def build_field_labeled_evidence(
         pso_section = _find_pso_indication_section(full_text)
         cont_section = _find_continued_therapy_section(full_text)
         specialty_section = _find_prescriber_specialties_section(full_text)
+        ql_section = _find_quantity_limits_section(full_text)
         if pso_section:
             parts = [f"[Plaque Psoriasis Indication Section - PsO-scoped]\n{pso_section}"]
             if specialty_section:
                 parts.append(
                     f"[Prescriber Specialties - includes specialist mapping "
                     f"for plaque psoriasis]\n{specialty_section}"
+                )
+            if ql_section:
+                # Multi-indication policies often hold the QL block OUTSIDE the
+                # PsO indication body; including it stops the LLM from defaulting
+                # Quantity Limits to NA.
+                parts.append(
+                    f"[Quantity Limits Section - applies to plaque psoriasis]\n{ql_section}"
                 )
             if cont_section:
                 parts.append(
@@ -2729,10 +3142,21 @@ def build_field_labeled_evidence(
                 )
             return "\n\n".join(parts)
 
-    # Stage B: per-group span extraction (single-drug PA policies)
+    # Stage B: per-group span extraction (single-drug PA policies).
+    # Inject dedicated section finds for the two highest-miss fields (Age and
+    # Quantity Limits) so the per-group regex doesn't lose them when the
+    # page-level filter is tight.
+    age_section = _find_age_section(full_text)
+    ql_section = _find_quantity_limits_section(full_text)
     sections: list[str] = []
     for group in FIELD_EVIDENCE_GROUPS:
         spans = _extract_group_spans(filtered_text, group, char_budget=per_group_budget)
+        # Prepend the section-find text for Age / Quantity Limits so the LLM
+        # sees it before any group-regex fragments.
+        if group.label == "Age" and age_section:
+            spans = f"{age_section}\n\n{spans}" if spans else age_section
+        elif group.label == "Quantity Limits" and ql_section:
+            spans = f"{ql_section}\n\n{spans}" if spans else ql_section
         if spans:
             sections.append(f"[{group.label}]\n{spans}")
         else:
@@ -3325,12 +3749,49 @@ class PipelineRow:
     access_breakdown: dict[str, Any] = field(default_factory=dict)
     absent_in_pdf: bool = False
     excluded_hint: bool = False
+    # One of: "deferred-pa" | "excluded" | "formulary-book" |
+    # "multi-indication" | "single-brand-pa" | "" (unclassified, e.g. absent row).
+    # Drives retrieval, prompt selection, and post-processing.
+    template: str = ""
+    # True when the row was filled without invoking the LLM
+    # (deferred-pa short-circuit or absent_brand_row).
+    llm_skipped: bool = False
 
     def as_csv_dict(self) -> dict[str, Any]:
         d: dict[str, Any] = {"Filename": self.filename, "Brand": self.brand}
         d.update(self.values)
         d["Access Score"] = self.access_score
         return {col: d.get(col, "") for col in SUBMISSION_COLUMNS}
+
+
+# Ordered short-circuit classifier. Reuses existing detectors only — no new
+# regex. Used by extract_one_brand to pick the retrieval path, prompt size,
+# and post-processing. Brand-agnostic: no brand-name table is consulted.
+TEMPLATE_TAGS = (
+    "deferred-pa",      # Cigna PSM "Approve <brand> ... 1 year" deferral
+    "excluded",         # brand is non-formulary / explicitly excluded
+    "formulary-book",   # large multi-drug formulary
+    "multi-indication", # PsO + >=2 other indications share one clinical policy
+    "single-brand-pa",  # everything else (default)
+)
+
+
+def _classify_template(pdf_text: str, brand: str) -> str:
+    # Order matters: more specific structural signals before brand-presence
+    # heuristics. is_excluded_from_formulary uses a brand-near-negative-phrase
+    # window that over-fires on conditional "not medically necessary for
+    # members who do not meet" language found in normal PA policies. Putting
+    # structural detectors (formulary book, multi-indication) ahead of it
+    # keeps that false-positive out of the template tag.
+    if detect_deferred_pa_clause(pdf_text, brand):
+        return "deferred-pa"
+    if _is_formulary_book(pdf_text):
+        return "formulary-book"
+    if _is_multi_indication_clinical_policy(pdf_text):
+        return "multi-indication"
+    if is_excluded_from_formulary(pdf_text, brand):
+        return "excluded"
+    return "single-brand-pa"
 
 
 def load_submission_rows(xlsx_path: Path) -> list[SubmissionRow]:
@@ -3369,9 +3830,45 @@ async def extract_one_brand(
     compact_prompt: bool = False,
     field_labeled: bool = True,
     extra_brands: Iterable[str] = (),
+    refill_na: bool = False,
+    refill_min_na: int = 4,
+    refill_min_chars: int = 50_000,
 ) -> PipelineRow:
     canonical = normalize_brand(brand) or brand.upper()
     excluded = is_excluded_from_formulary(pdf.text, canonical)
+    template = _classify_template(pdf.text, canonical)
+
+    # Deterministic short-circuit. When the PDF's only brand-specific clause is
+    # a deferring sentence ("Approve <brand> ... 1 year for continuing therapy ...
+    # meets standard <brand> PA Policy criteria"), fix_deferred_brand_clause
+    # already produces the canonical field values. Skip the LLM entirely.
+    if template == "deferred-pa":
+        defaults = empty_bundle_defaults()
+        values = {name: defaults[name]["value"] for name in BUNDLE_PARAM_ORDER}
+        # fix_deferred_brand_clause seeds Age from the FDA table when it's NA.
+        apply_all(values, brand=canonical, pdf_text=pdf.text)
+        clause = detect_deferred_pa_clause(pdf.text, canonical)
+        bundle = {
+            name: {"value": values[name], "evidence": clause, "confidence": "high"}
+            for name in BUNDLE_PARAM_ORDER
+        }
+        verification = verify_bundle(bundle, pdf.text)
+        breakdown = score_with_breakdown(
+            values, excluded=excluded, fda_label_age=fda_age_for(canonical),
+        )
+        return PipelineRow(
+            filename=pdf.file_id,
+            brand=canonical,
+            values=values,
+            citations=bundle,
+            verification={n: v.mode for n, v in verification.items()},
+            access_score=int(breakdown["score"]),
+            access_breakdown=breakdown,
+            absent_in_pdf=False,
+            excluded_hint=excluded,
+            template=template,
+            llm_skipped=True,
+        )
 
     field_labeled_evidence = ""
     if field_labeled and pdf.pages:
@@ -3379,12 +3876,19 @@ async def extract_one_brand(
         # then assemble field-labeled prompt sections. The bundle prompt drops
         # the unlabeled "FULL POLICY" dump entirely when this is set.
         # Hard ceiling so the assembled evidence stays under the model TPM.
-        evidence_budget = min(11_000, max_policy_chars + 1_500)
+        # Large PDFs (>50K chars) trigger a wider window so a deeply-buried
+        # PsO clause (e.g. SILIQ at offset ~115K of 154K) doesn't fall outside
+        # the page-filter selection. The wider window costs ~6-8K extra tokens
+        # per call; rotation across keys absorbs the TPM hit.
+        is_large = len(pdf.text) >= 50_000
+        evidence_cap = 20_000 if is_large else 11_000
+        page_filter_cap = 60_000 if is_large else 30_000
+        evidence_budget = min(evidence_cap, max_policy_chars + 1_500)
         per_group = max(700, evidence_budget // 12)
         field_labeled_evidence = build_field_labeled_evidence(
             pdf.pages, canonical,
             extra_brands=extra_brands,
-            page_filter_chars=min(30_000, max_policy_chars * 2),
+            page_filter_chars=min(page_filter_cap, max_policy_chars * 3),
             per_group_budget=per_group,
         )
         # Final guard: trim if assembled block overshot the budget.
@@ -3413,9 +3917,42 @@ async def extract_one_brand(
         brand=canonical,
         prompt=prompt,
     )
+
+    # 2-pass NA-refill: when a large-PDF row comes back with many NA fields,
+    # the first pass likely missed evidence buried deep in the document.
+    # Re-ask the model with the same evidence but a directive that surfaces
+    # the gap. Cached independently — re-runs are free.
+    if (refill_na
+            and field_labeled_evidence
+            and len(pdf.text) >= refill_min_chars):
+        na_fields = _bundle_na_fields(bundle)
+        if len(na_fields) >= refill_min_na:
+            prior_values = {name: bundle[name].get("value", "NA")
+                            for name in BUNDLE_PARAM_ORDER}
+            refill_prompt = build_refill_prompt(
+                brand=canonical,
+                na_field_names=na_fields,
+                fda_label_age=fda_age_for(canonical),
+                excluded_hint=excluded,
+                field_labeled_evidence=field_labeled_evidence,
+                previous_values=prior_values,
+            )
+            refill_bundle = await client.extract_bundle(
+                file_id=pdf.file_id,
+                brand=canonical,
+                prompt=refill_prompt,
+            )
+            for name in na_fields:
+                rv = refill_bundle.get(name) or {}
+                if not isinstance(rv, dict):
+                    continue
+                rv_val = str(rv.get("value", "")).strip()
+                if rv_val and rv_val.upper() != "NA":
+                    bundle[name] = rv
+
     verification = verify_bundle(bundle, pdf.text)
     values = {name: bundle[name]["value"] for name in BUNDLE_PARAM_ORDER}
-    apply_all(values, brand=canonical)
+    apply_all(values, brand=canonical, pdf_text=pdf.text)
     breakdown = score_with_breakdown(
         values,
         excluded=excluded,
@@ -3431,6 +3968,8 @@ async def extract_one_brand(
         access_breakdown=breakdown,
         absent_in_pdf=False,
         excluded_hint=excluded,
+        template=template,
+        llm_skipped=False,
     )
 
 
@@ -3471,9 +4010,13 @@ def _write_diagnostics(rows: list[PipelineRow], path: Path) -> None:
             "brand": r.brand,
             "absent_in_pdf": r.absent_in_pdf,
             "excluded_hint": r.excluded_hint,
+            "template": r.template,
+            "llm_skipped": r.llm_skipped,
             "access_score_bucketed": r.access_score,
             "access_score_raw": r.access_breakdown.get("raw_score"),
             "access_deltas": r.access_breakdown.get("deltas", {}),
+            "score_contributions": r.access_breakdown.get("contributions", []),
+            "no_policy_override": r.access_breakdown.get("no_policy_override", False),
             "verification": r.verification,
             "confidence_summary": _confidence_summary(r.citations),
             "citations": {
@@ -3527,6 +4070,7 @@ async def run_pipeline(
     compact_prompt: bool = False,
     field_labeled: bool = True,
     auto_discover: bool = False,
+    refill_na: bool = False,
 ) -> Path:
     """End-to-end: read Submissions tab, run per-PDF discovery + extraction,
     write result.csv + diagnostics.
@@ -3641,6 +4185,7 @@ async def run_pipeline(
                             compact_prompt=compact_prompt,
                             field_labeled=field_labeled,
                             extra_brands=submission_brand_set,
+                            refill_na=refill_na,
                         )
                 except QuotaExhausted:
                     print(
@@ -3695,7 +4240,7 @@ def _make_absent_row(filename: str, brand: str) -> PipelineRow:
 # ============================================================================
 # Section 12 - Self-test (no API calls)
 # ============================================================================
-# Deterministic-only checks. Run with `python submission.py --selftest`.
+# Deterministic-only checks. Run with `python main.py --selftest`.
 
 def _selftest() -> int:
     failures: list[str] = []
@@ -3768,6 +4313,118 @@ def _selftest() -> int:
     check("reference raw in [5, 30]", 5 <= br["raw_score"] <= 30, True)
     check("reference bucketed in {0, 25}", br["score"] in (0, 25), True)
 
+    print("\n-- Delphi calibration anchors (lock the weights against drift) --")
+    # Three anchor rows mirroring real corpus rows. If anyone retunes the
+    # rubric weights, these break first.
+    #
+    # TOUGH anchor: 176207-4867884.pdf TREMFYA shape — stacked penalties
+    # (generic step + specialist + TB) with no offsetting bonus.
+    tough = {
+        "Age": ">=18",
+        "Step Therapy Requirements Documented in Policy": "Trial of an alternative agent required.",
+        "Number of Steps through Brands": "NA",
+        "Number of Steps through Generic": "1",
+        "Step through-Phototherapy": "No",
+        "TB Test required": "Yes",
+        "Quantity Limits": "NA",
+        "Specialist Types": "Dermatologist",
+        "Initial Authorization Duration(in-months)": "12",
+        "Reauthorization Duration(in-months)": "12",
+        "Reauthorization Required": "Yes",
+        "Reauthorization Requirements Documented in Policy": "Documented clinical improvement.",
+    }
+    br_tough = score_with_breakdown(tough, fda_label_age=">=18")
+    check("Delphi tough anchor: bucket = 25",
+          br_tough["score"], 25)
+    check("Delphi tough anchor: raw in [25, 45]",
+          25 <= br_tough["raw_score"] <= 45, True)
+
+    # MIDDLE anchor: 148593-4960549.pdf STELARA shape — single specialty penalty
+    # cancels an initial-auth Unspecified bonus, landing on the anchor.
+    middle = {
+        "Age": ">=6",
+        "Step Therapy Requirements Documented in Policy":
+            "Plaque Psoriasis criteria: confirmed by a dermatologist.",
+        "Number of Steps through Brands": "NA",
+        "Number of Steps through Generic": "NA",
+        "Step through-Phototherapy": "NA",
+        "TB Test required": "NA",
+        "Quantity Limits": "NA",
+        "Specialist Types": "Dermatologist",
+        "Initial Authorization Duration(in-months)": "Unspecified",
+        "Reauthorization Duration(in-months)": "NA",
+        "Reauthorization Required": "Yes",
+        "Reauthorization Requirements Documented in Policy": "Continued response required.",
+    }
+    br_middle = score_with_breakdown(middle, fda_label_age=">=6")
+    check("Delphi middle anchor: bucket = 50",
+          br_middle["score"], 50)
+
+    # PERMISSIVE anchor: synthetic shape that would score 75 by raw rubric
+    # arithmetic, with non-NA verbatim text fields preventing the no_policy
+    # override. Locks the no_steps_bonus path.
+    permissive_anchor = {
+        "Age": "FDA approved age",
+        "Step Therapy Requirements Documented in Policy":
+            "No step therapy required.",
+        "Number of Steps through Brands": "NA",
+        "Number of Steps through Generic": "NA",
+        "Step through-Phototherapy": "No",
+        "TB Test required": "No",
+        "Quantity Limits": "No",
+        "Specialist Types": "NA",
+        "Initial Authorization Duration(in-months)": "Unspecified",
+        "Reauthorization Duration(in-months)": "NA",
+        "Reauthorization Required": "Yes",
+        "Reauthorization Requirements Documented in Policy":
+            "Continued response required.",
+    }
+    br_perm = score_with_breakdown(permissive_anchor)
+    check("Delphi permissive anchor: bucket >= 75",
+          br_perm["score"] >= 75, True)
+
+    # CORPUS GAP DOCUMENTED: when *every* verbatim text field is NA AND every
+    # binary lands at NA/No, is_no_policy() force-zeroes the row even though
+    # the field arithmetic would otherwise hit 75. This is intentional — that
+    # signature is indistinguishable from "brand absent / no payer access" —
+    # but it means no truly permissive policy can score above 0 unless the
+    # extractor preserves at least one explicit "no restriction" verbatim
+    # quote. This test pins that behavior so a future override change can't
+    # silently flip 33 corpus rows from 0 to 75.
+    permissive_silent = dict(permissive_anchor)
+    permissive_silent["Step Therapy Requirements Documented in Policy"] = "NA"
+    permissive_silent["Reauthorization Requirements Documented in Policy"] = "NA"
+    permissive_silent["Reauthorization Required"] = "No"
+    br_silent = score_with_breakdown(permissive_silent)
+    check("Delphi permissive-but-silent: no_policy_override engages",
+          br_silent["no_policy_override"], True)
+    check("Delphi permissive-but-silent: forced to 0",
+          br_silent["score"], 0)
+
+    print("\n-- score contributions: per-param explainability --")
+    contribs = br["contributions"]
+    check("contributions is list of 11 entries", len(contribs), 11)
+    check("contributions sum to raw_total",
+          sum(c["delta"] for c in contribs), br["raw_total"])
+    by_param = {c["param"]: c for c in contribs}
+    check("anchor contribution = 50",
+          by_param["Anchor (FDA parity)"]["delta"], 50)
+    check("Quantity Limits contribution carries value",
+          by_param["Quantity Limits"]["value"],
+          "Quantity Level Limit: 4 vials per 12 weeks")
+    check("Number of Steps through Brands reason mentions branded",
+          "branded" in by_param["Number of Steps through Brands"]["reason"].lower(), True)
+    # Per-param explainability for an absent / excluded brand
+    absent = absent_brand_row("dummy.pdf", "STELARA")
+    absent_values = {k: v for k, v in absent.items()
+                     if k not in ("Filename", "Brand") and not k.startswith("_")}
+    br_absent = score_with_breakdown(absent_values, fda_label_age=fda_age_for("STELARA"))
+    check("absent row: no_policy_override is True",
+          br_absent["no_policy_override"], True)
+    check("absent row: bucketed score = 0", br_absent["score"], 0)
+    check("absent row: contributions still emitted",
+          len(br_absent["contributions"]), 11)
+
     print("\n-- postprocess: reauth required derivation --")
     p = {
         "Reauthorization Duration(in-months)": "NA",
@@ -3808,6 +4465,132 @@ def _selftest() -> int:
     check("no step text -> brands NA", p["Number of Steps through Brands"], "NA")
     check("no step text -> generic NA", p["Number of Steps through Generic"], "NA")
     check("no step text -> photo NA", p["Step through-Phototherapy"], "NA")
+
+    print("\n-- postprocess: deferred-PA brand clause --")
+    # Cigna Inflammatory Conditions PSM-policy template. ENBREL row 269830-4591538.
+    deferring_pdf = (
+        "...some neighbouring drug section with step-therapy quotes...\n"
+        "Enbrel\n"
+        "All Conditions.  Approve Enbrel (initial therapy for a duration as "
+        "directed or 1 year for a patient continuing therapy) if the patient "
+        "meets the standard Inflammatory Conditions - Enbrel Prior\n"
+        "Authorization Policy criteria.\n"
+        "Humira (NDCs starting with 00074) ...\n"
+    )
+    # Hallucinated bundle: LLM grabbed criteria from Cimzia/Cosentyx neighbours.
+    bad_bundle = {
+        "Age": ">=4",
+        "Step Therapy Requirements Documented in Policy":
+            "Patient has tried TWO of a tocilizumab subcutaneous product, Enbrel ...",
+        "Number of Steps through Brands": "2",
+        "Number of Steps through Generic": "NA",
+        "Step through-Phototherapy": "NA",
+        "TB Test required": "NA",
+        "Quantity Limits": "NA",
+        "Specialist Types": "Rheumatologist",
+        "Initial Authorization Duration(in-months)": "3",
+        "Reauthorization Duration(in-months)": "6",
+        "Reauthorization Required": "Yes",
+        "Reauthorization Requirements Documented in Policy":
+            "Patient meets the standard Inflammatory Conditions - Cosentyx ...",
+    }
+    fixed = dict(bad_bundle)
+    fix_deferred_brand_clause(fixed, "ENBREL", deferring_pdf)
+    check("deferred-PA: Step Therapy -> NA",
+          fixed["Step Therapy Requirements Documented in Policy"], "NA")
+    check("deferred-PA: Number of Steps Brands -> NA",
+          fixed["Number of Steps through Brands"], "NA")
+    check("deferred-PA: Specialist Types -> NA",
+          fixed["Specialist Types"], "NA")
+    check("deferred-PA: Initial Auth -> NA",
+          fixed["Initial Authorization Duration(in-months)"], "NA")
+    check("deferred-PA: Reauth Duration -> 12",
+          fixed["Reauthorization Duration(in-months)"], "12")
+    check("deferred-PA: Reauth Required -> Yes",
+          fixed["Reauthorization Required"], "Yes")
+    check("deferred-PA: Age NOT touched by clause-fix",
+          fixed["Age"], ">=4")
+    check("deferred-PA: Reauth Requirements no longer names Cosentyx",
+          "Cosentyx" not in fixed["Reauthorization Requirements Documented in Policy"], True)
+    # No clause -> no override.
+    unchanged = dict(bad_bundle)
+    fix_deferred_brand_clause(unchanged, "ENBREL", "Some unrelated policy text.")
+    check("no clause: Initial Auth untouched",
+          unchanged["Initial Authorization Duration(in-months)"], "3")
+    # Clause for a different brand -> no override.
+    cross = dict(bad_bundle)
+    fix_deferred_brand_clause(cross, "HUMIRA", deferring_pdf)
+    check("brand mismatch: Initial Auth untouched",
+          cross["Initial Authorization Duration(in-months)"], "3")
+    # apply_all wiring: brand + pdf_text triggers it; full chain produces the
+    # expected canonical values for the 269830-4591538 ENBREL row.
+    chained = dict(bad_bundle)
+    apply_all(chained, brand="ENBREL", pdf_text=deferring_pdf)
+    check("apply_all: Initial -> Unspecified (NA + initial-auth fix)",
+          chained["Initial Authorization Duration(in-months)"], "Unspecified")
+    check("apply_all: Reauth Duration -> 12",
+          chained["Reauthorization Duration(in-months)"], "12")
+    check("apply_all: Step Therapy -> NA",
+          chained["Step Therapy Requirements Documented in Policy"], "NA")
+
+    print("\n-- template classifier matrix --")
+    # Per-template fixtures: each tuple is (filename, brand, expected template).
+    # Test runs only when the PDF is on disk so the suite stays usable from
+    # cache-only environments (Kaggle scratch, etc.).
+    TEMPLATE_FIXTURES = [
+        ("269830-4591538.pdf", "ENBREL",  "deferred-pa"),
+        ("283789-5060638.pdf", "ENBREL",  "formulary-book"),
+        ("163262-4627017.pdf", "BIMZELX", "multi-indication"),
+        ("167126-4508319.pdf", "TREMFYA", "single-brand-pa"),
+    ]
+    try:
+        import fitz as _fitz  # type: ignore
+    except ImportError:
+        _fitz = None  # type: ignore[assignment]
+    pdf_dir = default_pdf_dir()
+    for fname, brand, expected in TEMPLATE_FIXTURES:
+        path = pdf_dir / fname
+        if _fitz is None or not path.exists():
+            check(f"fixture-skip {fname}/{brand} ({expected})", True, True)
+            continue
+        text = "\n".join(p.get_text() for p in _fitz.open(str(path)))
+        got = _classify_template(text, brand)
+        check(f"{expected:<18} -> {fname} / {brand}", got, expected)
+
+    # deferred-pa fixture: deterministic-only path must produce canonical row
+    # without touching the LLM. Mirrors scripts/unittest_269830_enbrel.py.
+    deferred_path = pdf_dir / "269830-4591538.pdf"
+    if _fitz is not None and deferred_path.exists():
+        text = "\n".join(p.get_text() for p in _fitz.open(str(deferred_path)))
+        values = {n: empty_bundle_defaults()[n]["value"] for n in BUNDLE_PARAM_ORDER}
+        apply_all(values, brand="ENBREL", pdf_text=text)
+        check("deferred-pa fixture: Step Therapy NA",
+              values["Step Therapy Requirements Documented in Policy"], "NA")
+        check("deferred-pa fixture: Reauth Duration 12",
+              values["Reauthorization Duration(in-months)"], "12")
+        check("deferred-pa fixture: Initial Auth -> Unspecified",
+              values["Initial Authorization Duration(in-months)"], "Unspecified")
+        check("deferred-pa fixture: Age FDA fallback >=4",
+              values["Age"], ">=4")
+
+    # Section-finder coverage: real PDFs from each template must surface their
+    # Age / QL anchors (Step 3 fix).
+    if _fitz is not None:
+        for fname, kind, expected_min in [
+            ("215824-5041653.pdf", "age", 100),  # ES multi-indication TREMFYA, inline age
+            ("176810-4889390.pdf", "ql",  100),  # ES multi-indication TREMFYA, QL block
+        ]:
+            path = pdf_dir / fname
+            if not path.exists():
+                check(f"section-finder-skip {fname}/{kind}", True, True)
+                continue
+            text = "\n".join(p.get_text() for p in _fitz.open(str(path)))
+            section = (
+                _find_age_section(text) if kind == "age"
+                else _find_quantity_limits_section(text)
+            )
+            check(f"{kind} section >= {expected_min} chars in {fname}",
+                  len(section) >= expected_min, True)
 
     print("\n-- postprocess: FDA age fallback --")
     p = {"Age": "FDA approved age"}
@@ -4008,6 +4791,68 @@ def _selftest() -> int:
     check("specialty block bounded before Criteria",
           "Criteria for Initial Approval" not in spec_block, True)
 
+    print("\n-- 2-pass NA-refill helpers --")
+    # _bundle_na_fields counts only fields where value == 'NA' exactly.
+    sample_bundle = {
+        name: {"value": "NA", "evidence": "", "confidence": "low"}
+        for name in BUNDLE_PARAM_ORDER
+    }
+    sample_bundle["Age"] = {"value": ">=18", "evidence": "patients 18+", "confidence": "high"}
+    sample_bundle["Reauthorization Required"] = {"value": "No", "evidence": "", "confidence": "low"}
+    na_list = _bundle_na_fields(sample_bundle)
+    check("NA-field counter ignores non-NA Age",
+          "Age" not in na_list, True)
+    check("NA-field counter includes default-NA fields",
+          "Step Therapy Requirements Documented in Policy" in na_list, True)
+    check("NA-field counter excludes 'No' (Reauthorization Required default)",
+          "Reauthorization Required" not in na_list, True)
+    check("NA-field count is exactly 10 for this bundle",
+          len(na_list), 10)
+    # Build the refill prompt and check basic structure.
+    refill = build_refill_prompt(
+        brand="SILIQ",
+        na_field_names=["TB Test required", "Quantity Limits"],
+        fda_label_age=">=18",
+        excluded_hint=False,
+        field_labeled_evidence="[Policy] some policy text...",
+        previous_values={name: sample_bundle[name]["value"] for name in BUNDLE_PARAM_ORDER},
+    )
+    check("refill prompt names the brand",
+          "SILIQ" in refill, True)
+    check("refill prompt lists the NA fields by name",
+          "TB Test required" in refill and "Quantity Limits" in refill, True)
+    check("refill prompt does NOT re-ask the non-NA Age field",
+          "### Age\n" not in refill, True)
+    check("refill prompt carries the FDA label clause",
+          ">=18" in refill, True)
+
+    print("\n-- formulary book: HCSC/Prime Therapeutics style + catalog gate --")
+    # HCSC/Prime Therapeutics formulary uses 'Target Brand Agent' headers
+    # instead of 'Products Affected'. Without the broadened detector, SILIQ
+    # falls through to Stage B and the PsO clause (offset ~115K) drops out
+    # of the 30K page-filter budget.
+    hcsc_like = (
+        "PRIME THERAPEUTICS BIOLOGIC PROGRAM\n" +
+        ("Target Brand Agent(s)\nTarget Generic Agent\n" * 12)
+    ) + " " * 100_000  # pad past min_chars threshold
+    check("HCSC-style formulary detected",
+          _is_formulary_book(hcsc_like), True)
+    check("Express Scripts formulary still detected",
+          _is_formulary_book("Products Affected\n" * 10 +
+                              "Coverage Duration\n" * 6 + " " * 100_000), True)
+    # Catalog-only brand window must NOT short-circuit Stage B. Simulate a
+    # window that names Siliq with no psoriasis-related content (front-of-book
+    # drug catalog table).
+    catalog_only_window = (
+        "Siliq\nbrodalumab subcutaneous soln prefilled syringe\n"
+        "210 MG/1.5ML\nM ; N ; O ; Y\nN\n\n"
+        "Sotyktu\ndeucravacitinib tab\n6 MG\nM ; N ; O ; Y\nN\n"
+    )
+    has_clinical = any(s in catalog_only_window.lower() for s in
+                       ("psoriasis", "treatment of ps", "bsa", "conventional agent"))
+    check("catalog-only window flagged as missing clinical content",
+          has_clinical, False)
+
     print("\n-- prompt shape --")
     pr = build_bundle_prompt(
         brand="COSENTYX", pdf_text="some policy text",
@@ -4123,7 +4968,7 @@ def _selftest() -> int:
 
 def _build_argparser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        prog="submission.py",
+        prog="main.py",
         description="Payer Policy Intelligence (PsO ADS Track) - extract 12 PA "
                     "parameters + Access Score for each (Filename, Brand) row in "
                     "PA_Business_Rules.xlsx Submissions tab.",
@@ -4166,10 +5011,14 @@ def _build_argparser() -> argparse.ArgumentParser:
                         "use ~10000 for Llama 3.1 8B free tier's 6K TPM).")
     p.add_argument("--max-context-chars", type=int, default=8_000,
                    help="Cap brand-focused excerpt fed to the model (default 8000).")
-    p.add_argument("--compact-prompt", action="store_true",
-                   help="Use the compact prompt scaffolding (~640 vs ~3300 tokens). "
-                        "Required for Llama 3.1 8B free tier (6K TPM cap). "
-                        "May reduce extraction quality vs the full prompt.")
+    p.add_argument("--compact-prompt", dest="compact_prompt",
+                   action="store_const", const=True, default=None,
+                   help="Force compact prompt scaffolding (~640 vs ~3300 tokens). "
+                        "Default: auto-select based on --model name "
+                        "(compact when 8b, full otherwise).")
+    p.add_argument("--no-compact-prompt", dest="compact_prompt",
+                   action="store_const", const=False,
+                   help="Force full prompt scaffolding even when model is 8b.")
     p.add_argument("--no-field-labeled", action="store_true",
                    help="Disable the field-labeled evidence pipeline and fall "
                         "back to the legacy single-block focused excerpt. "
@@ -4179,7 +5028,90 @@ def _build_argparser() -> argparse.ArgumentParser:
                    help="Auto-discover brand names from each PDF via one LLM "
                         "call instead of relying on the Submissions tab vocabulary. "
                         "Makes the pipeline runnable without a spreadsheet at all.")
+    p.add_argument("--refill-na", action="store_true",
+                   help="For large PDFs (>=50K chars) where the first pass "
+                        "returns >=4 NA-defaulted fields, fire a targeted "
+                        "second LLM call re-asking only the NA fields. "
+                        "Costs ~1 extra call per low-yield row; cached.")
+    p.add_argument("--rescore", type=Path, default=None,
+                   help="Path to an existing result.csv. Re-applies apply_all "
+                        "+ Access Score computation against the PDFs WITHOUT "
+                        "calling the LLM. Use to refresh scores after a "
+                        "post-processing fix lands. Writes back in place.")
     return p
+
+
+def _rescore(csv_path: Path, pdf_dir: Path) -> int:
+    """Re-apply apply_all + scoring to an existing result.csv without any LLM
+    calls. Reads (Filename, Brand) from the CSV, loads each referenced PDF,
+    runs deterministic post-processing on the existing field values, recomputes
+    the Access Score, and writes the CSV back in place.
+
+    Use after a post-processing fix lands to refresh the full 79-row CSV in
+    seconds instead of re-running 29 LLM calls.
+    """
+    if not csv_path.exists():
+        print(f"--rescore: CSV not found: {csv_path}", file=sys.stderr)
+        return 1
+    if not pdf_dir.exists():
+        print(f"--rescore: PDF directory not found: {pdf_dir}", file=sys.stderr)
+        return 1
+    with csv_path.open(newline="", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        fieldnames = reader.fieldnames or list(SUBMISSION_COLUMNS)
+        rows = list(reader)
+    pdf_cache: dict[str, PdfDoc] = {}
+    changed = 0
+    score_delta_count = 0
+    pipeline_rows: list[PipelineRow] = []
+    for row in rows:
+        filename = row.get("Filename", "")
+        brand_raw = row.get("Brand", "")
+        if not filename or not brand_raw:
+            continue
+        canonical = normalize_brand(brand_raw) or brand_raw.upper()
+        pdf_path = pdf_dir / filename
+        if not pdf_path.exists():
+            continue  # Skip absent PDFs — those rows live by FDA fallback only.
+        if filename not in pdf_cache:
+            pdf_cache[filename] = extract_pdf(pdf_path)
+        pdf = pdf_cache[filename]
+        before_values = {name: row.get(name, "") for name in BUNDLE_PARAM_ORDER}
+        before_score = row.get("Access Score", "")
+        values = dict(before_values)
+        apply_all(values, brand=canonical, pdf_text=pdf.text)
+        excluded = is_excluded_from_formulary(pdf.text, canonical)
+        breakdown = score_with_breakdown(
+            values, excluded=excluded, fda_label_age=fda_age_for(canonical),
+        )
+        new_score = bucket_score(int(breakdown["score"]))
+        if values != before_values:
+            changed += 1
+        if str(new_score) != str(before_score):
+            score_delta_count += 1
+        for name in BUNDLE_PARAM_ORDER:
+            row[name] = values[name]
+        row["Access Score"] = str(new_score)
+        pipeline_rows.append(PipelineRow(
+            filename=filename,
+            brand=canonical,
+            values=dict(values),
+            access_score=new_score,
+            access_breakdown=breakdown,
+            excluded_hint=excluded,
+        ))
+    with csv_path.open("w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(rows)
+    diag_path = csv_path.with_suffix(".diagnostics.json")
+    _write_diagnostics(pipeline_rows, diag_path)
+    print(
+        f"--rescore: wrote {len(rows)} rows to {csv_path} "
+        f"({changed} value rows changed, {score_delta_count} score rows changed); "
+        f"diagnostics -> {diag_path}"
+    )
+    return 0
 
 
 def _inspect(pdf_dir: Path, xlsx_path: Path) -> int:
@@ -4251,6 +5183,13 @@ async def _smoke(filename: str, brand: str, *,
 def main(argv: list[str] | None = None) -> int:
     args = _build_argparser().parse_args(argv)
 
+    # Auto-select compact prompt based on model name unless the user explicitly
+    # asked for one or the other. Llama 3.1 8B's 14K TPM ceiling needs the
+    # compact prompt to fit a full 79-row run; 70B has headroom for the full
+    # prompt and the quality is worth the extra tokens.
+    if args.compact_prompt is None:
+        args.compact_prompt = "8b" in (args.model or "").lower()
+
     if args.selftest:
         return _selftest()
 
@@ -4261,6 +5200,9 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.inspect:
         return _inspect(pdf_dir, xlsx_path)
+
+    if args.rescore is not None:
+        return _rescore(args.rescore.resolve(), pdf_dir)
 
     if args.smoke:
         filename, brand = args.smoke
@@ -4305,6 +5247,7 @@ def main(argv: list[str] | None = None) -> int:
         compact_prompt=args.compact_prompt,
         field_labeled=not args.no_field_labeled,
         auto_discover=args.auto_discover,
+        refill_na=args.refill_na,
     ))
     return 0
 
